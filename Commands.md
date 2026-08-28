@@ -13,8 +13,73 @@ Main command with a help text and a debug shortcut.
 |------------|-------------|
 | *(none)* | Prints command help listing `/stevesarmy debug` and `/stevesarmy_debug`. |
 | `debug` | Shortcut that enables debug mode: sets combat debug overlay to **minimal**, shows soldier cover and peek candidates, enables visualization, and enables cover debug logging. Redirects to `/stevesarmy_debug all` behavior. |
+| `spawn <type> ...` | Spawn soldiers, machine gunners, garrisons, or enemies. See [Spawn](#stevesarmy-spawn) below. |
+| `grenade <soldier> <target>` | Force a safe grenade throw from a soldier at a living target; reports the reason if blocked. See [Grenade](#stevesarmy-grenade). |
+| `loadout save <rifleman>` | Export a soldier's inventory as SNBT for use as a spawn `loadout`. See [Loadout](#stevesarmy-loadout). |
 
 Example: `/stevesarmy debug`
+
+## `/stevesarmy spawn`
+
+Spawns Steve's Army entities. The command is also available as `/steves_army spawn`.
+
+| Subcommand | Description |
+|------------|-------------|
+| `rifleman <owner> <position> [yaw] [pitch] [loadout]` | Spawn a regular soldier owned by the given player. |
+| `machine_gunner <owner> <position> [yaw] [pitch] [loadout]` | Spawn a machine gunner owned by the given player. |
+| `garrison <owner> <position> [yaw] [pitch] [loadout]` | Spawn a garrison (stationary fire team) owned by the given player. |
+| `team_garrison <team> <position> [yaw] [pitch] [loadout]` | Spawn a team garrison for a named scoreboard team (no player owner). |
+| `enemy <position> [yaw] [pitch] [loadout]` | Spawn an enemy soldier (no owner). |
+
+Arguments:
+
+- `<owner>` — player selector (name or `@p`, `@a`, etc.). The soldier is assigned to this
+  player's squad and current fire team.
+- `<team>` — scoreboard team name (`StringArgumentType.word()`), used only by `team_garrison`.
+- `<position>` — `x y z` coordinates (world or relative `~ ~ ~`).
+- `[yaw]` — horizontal facing in degrees (default `0.0`).
+- `[pitch]` — vertical facing in degrees (default `0.0`).
+- `[loadout]` — optional SNBT compound tag containing an `Items` list (see
+  [Loadout](#stevesarmy-loadout) below). If omitted, the entity spawns with an empty inventory.
+
+Examples:
+
+```
+/stevesarmy spawn rifleman Steve 100 64 100
+/stevesarmy spawn rifleman @p ~ ~1 ~ 90 0
+/stevesarmy spawn machine_gunner @p 100 64 100 180 0
+/stevesarmy spawn enemy ~ ~ ~ 0 0 {Items:[{Slot:5,id:"tacz:ak47",Count:1b}]}
+/stevesarmy spawn team_garrison blue 100 64 100
+```
+
+A successfully spawned entity reports its UUID, owner, and loadout status in chat.
+
+## `/stevesarmy grenade`
+
+| Subcommand | Description |
+|------------|-------------|
+| `grenade <soldier> <target>` | Force the soldier to attempt a safe grenade throw at a living target. If the throw is blocked (no grenade, wrong range, no line of sight, etc.), a failure message explains why. |
+
+Example: `/stevesarmy grenade @e[type=steves_army:soldier,limit=1] @p`
+
+## `/stevesarmy loadout`
+
+| Subcommand | Description |
+|------------|-------------|
+| `loadout save <rifleman>` | Export the soldier's inventory as an SNBT compound tag and show a clickable **\[Copy loadout NBT\]** button. The exported value contains only the soldier inventory item data and is portable across worlds/saves with matching items. |
+
+The exported tag can be pasted directly into any `spawn` subcommand's `[loadout]` argument. The loadout
+format is an `Items` list of item NBT, each entry with a `Slot` int plus standard item data (`id`,
+`Count`, optional `tag`). Slots follow the soldier inventory layout:
+
+| Slots | Contents |
+|-------|----------|
+| `0`–`3` | Armor: head, chest, legs, feet |
+| `4` | Offhand — **not persisted** (moved to a general slot on load) |
+| `5` | Main hand — guns only |
+| `6`–`25` | General slots (ammo, healing items, extra gear) |
+
+Example: `/stevesarmy loadout save @e[type=steves_army:soldier,limit=1]`
 
 ## `/stevesarmy transport`
 

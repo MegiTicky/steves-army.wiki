@@ -14,6 +14,21 @@ persisted in world data (`steves_army_squads`).
   threat intel.
 - When a soldier dies or is dismissed it is removed from the squad.
 
+### Squad callsigns
+
+Each squad can have a persistent **callsign**, used as its named identifier for
+commands and scripted spawning. Callsigns are stored with squad data and survive
+world saves.
+
+- The first character must be a lowercase letter (`a-z`).
+- Remaining characters may be lowercase letters, digits, underscores, or hyphens.
+- Callsigns are limited to 16 characters.
+- Lookup is normalized to lowercase; the display form may preserve entered casing.
+- Examples: `alpha`, `first-platoon`, `team_delta`, and `a1`.
+
+Use `/stevesarmy squad create <callsign>` to create a named squad and
+`/stevesarmy squad order <callsign> ...` to address it directly.
+
 ### Squad modes
 
 | Mode | Behavior |
@@ -67,6 +82,11 @@ special **ALL** scope). Fire-team assignments are persisted per leader.
 - Soldiers display a name prefix like `[A] Pvt. Smith`.
 - The Squad Command screen shows each soldier's team badge.
 - Fire-team scoped pings only affect that team's soldiers.
+
+The Squad Command screen shows the active squad callsign and provides callsign
+grouping/actions. The command-line order system supports `goto`/`go_to`, `send`,
+`attack`, `threat`, `suppress`, `hold`, and `follow` by callsign. Spawn commands
+accept `squad <callsign>`; use `squad -` for no named squad.
 
 ## Fire discipline
 

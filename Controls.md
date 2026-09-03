@@ -77,6 +77,11 @@ Footer controls:
 - **Fire teams:** `-`/`+` to set the number of active teams (1–4), and **Rebalance**
   to redistribute soldiers across teams by weapon type and position.
 
+The screen header shows the squad callsign and the **CallSign** tab provides
+callsign-based grouping/actions. The **Resupply** tab configures support-soldier
+resupply: ammo threshold, healing threshold, resupply-to ammo, and resupply-to
+heals. Threshold values are adjusted in increments of 5.
+
 The screen refreshes live (`ClientSquadData` synced from the server).
 
 ## Soldier inventory screen

@@ -25,11 +25,11 @@ Spawns Steve's Army entities. The command is also available as `/steves_army spa
 
 | Subcommand | Description |
 |------------|-------------|
-| `rifleman <owner> <position> [yaw] [pitch] [loadout]` | Spawn a regular soldier owned by the given player. |
-| `machine_gunner <owner> <position> [yaw] [pitch] [loadout]` | Spawn a machine gunner owned by the given player. |
-| `garrison <owner> <position> [yaw] [pitch] [loadout]` | Spawn a garrison (stationary fire team) owned by the given player. |
-| `team_garrison <team> <position> [yaw] [pitch] [loadout]` | Spawn a team garrison for a named scoreboard team (no player owner). |
-| `enemy <position> [yaw] [pitch] [loadout]` | Spawn an enemy soldier (no owner). |
+| `rifleman <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a regular soldier owned by the given player. |
+| `machine_gunner <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a machine gunner owned by the given player. |
+| `garrison <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a garrison (stationary fire team) owned by the given player. |
+| `team_garrison <team> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a team garrison for a named scoreboard team (no player owner). |
+| `enemy [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn an enemy soldier (no owner). |
 
 Arguments:
 
@@ -41,6 +41,8 @@ Arguments:
 - `[pitch]` — vertical facing in degrees (default `0.0`).
 - `[loadout]` — optional SNBT compound tag containing an `Items` list (see
   [Loadout](#stevesarmy-loadout) below). If omitted, the entity spawns with an empty inventory.
+- `[squad <callsign>]` — optional named squad assignment. Use `squad -` to skip
+  squad assignment.
 
 Examples:
 
@@ -53,6 +55,40 @@ Examples:
 ```
 
 A successfully spawned entity reports its UUID, owner, and loadout status in chat.
+
+## `/stevesarmy squad`
+
+Manage squads and issue orders by callsign. Callsigns are persistent named squad
+identifiers. They must start with a lowercase letter, may contain lowercase
+letters, digits, underscores, or hyphens, and may be at most 16 characters.
+Lookup is normalized to lowercase; the display form may preserve entered casing.
+
+### Squad management
+
+| Subcommand | Description |
+|------------|-------------|
+| `squad create <callsign>` | Create a squad owned by the command sender. |
+| `squad create <callsign> <owner>` | Create a squad for a specific player. |
+| `squad create <callsign> team <team>` | Create a scoreboard-team squad. |
+| `squad create <callsign> enemy` | Create an enemy squad. |
+| `squad list` | List existing squads. |
+| `squad info <callsign>` | Show squad details. |
+| `squad disband <callsign>` | Disband a squad by callsign. |
+
+### Squad orders
+
+| Subcommand | Description |
+|------------|-------------|
+| `squad order <callsign> goto <pos>` | Move the squad to a position and hold there. |
+| `squad order <callsign> go_to <pos>` | Alias for `goto`. |
+| `squad order <callsign> send <pos>` | Send the nearest available soldier to a position. |
+| `squad order <callsign> attack <pos>` | Attack and advance on a position. |
+| `squad order <callsign> threat <pos>` | Mark a threat direction. |
+| `squad order <callsign> suppress <pos>` | Order suppressive fire on an area. |
+| `squad order <callsign> hold [pos]` | Hold current positions or a specified position. |
+| `squad order <callsign> follow [player]` | Switch to FOLLOW, optionally targeting a player. |
+
+Example: `/stevesarmy squad order alpha attack 100 64 100`
 
 ## `/stevesarmy grenade`
 
@@ -133,6 +169,7 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | Subcommand | Description |
 |------------|-------------|
 | `render soldiers` | Toggle soldier cover visualization lines/labels. |
+| `render fireteam_suppression` | Toggle per-fire-team suppression indicators. |
 | `render peekcandidates` | Toggle peek candidate boxes/LOS rays. |
 | `render rays` | Toggle cover raycast visualization. |
 | `render solid` | Toggle solid block visualization. |

@@ -83,6 +83,26 @@ Up to 4 (Alpha, Bravo, Charlie, Delta). Set the count in the Squad Command scree
 Set the fire-team scope (`` ` `` to cycle, or the fire team wheel) then send a ping —
 it only affects that team. See `05-ping-system.md`.
 
+### How do I name or address a squad?
+
+Use a callsign. Create one with `/stevesarmy squad create <callsign>`, then address
+it with `/stevesarmy squad order <callsign> ...`. Callsigns start with a lowercase
+letter, may contain lowercase letters, digits, `_`, or `-`, and are at most 16
+characters. Example: `/stevesarmy squad order alpha attack 100 64 100`.
+
+### What orders can I issue by callsign?
+
+`/stevesarmy squad order` supports `goto`/`go_to`, `send`, `attack`, `threat`,
+`suppress`, `hold`, and `follow`. `hold` can receive a position, and `follow` can
+receive a player. These orders target the named squad rather than the current
+fire-team scope.
+
+### How do I configure support resupply?
+
+Open the Squad Command screen with `K` and use the **Resupply** tab. It controls
+ammo and healing thresholds and whether support soldiers resupply ammunition or
+healing supplies. Values change in increments of 5.
+
 ### Can I get a soldier back from far away / another dimension?
 
 Yes — **Recall** from the Squad Command screen. It teleports the soldier to a safe spot

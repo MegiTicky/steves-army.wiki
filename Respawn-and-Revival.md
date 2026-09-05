@@ -41,20 +41,6 @@ If the **PlayerRevive** mod is installed:
 
 - When you're **downed/bleeding**, nearby friendly soldiers within **3 blocks** will
   help you.
-- Every 5 ticks, each nearby soldier adds revive progress
-  (`progressPerSoldier × number of soldiers`).
+- Every 5 ticks, each nearby soldier adds revive progress.
 - Multiple soldiers revive you faster.
 - If you bleed out or give up, the soldier-respawn logic above takes over.
-
-## Related files
-
-- `respawn/PlayerDeathHandler.java`
-- `respawn/SoldierRespawnManager.java`
-- `respawn/RespawnCameraController.java`
-- `respawn/RespawnTickHandler.java`
-- `compat/PlayerReviveCompat.java`
-
----
-
-[Home](Home) | [Previous](Cover-and-Suppression) | [Next](Integrations)
-

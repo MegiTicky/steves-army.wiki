@@ -17,16 +17,27 @@ Without TaCZ, soldiers are melee-only (range 3.0, attack damage 3.0). With TaCZ:
   bolting** (bolt-action), **drawing**.
 - **Ammo is consumed from the soldier's own inventory** (the 20 general slots of the
   26-slot soldier inventory). When the magazine is empty, soldiers auto-reload.
-- **Aim quality** governs accuracy (see `07-combat-ai.md`).
+- **Aim quality** governs accuracy (see [Combat AI](Combat-AI)).
 - **Gunshot cues** (muzzle flash + sound) help enemies detect shooters; silenced
-  weapons reduce this (see `07-combat-ai.md`).
+  weapons reduce this (see [Combat AI](Combat-AI)).
 - Machine guns pin enemies down effectively (suppression).
 
-### How TaCZ is accessed
+## Point Blank — Vic's Point Blank
 
-The mod uses a reflection-based `GunIntegration` facade. If TaCZ classes are present,
-the reflection handler is used; otherwise a melee fallback handler is used. This is why
-TaCZ is optional.
+- **Version range:** 1.7.0+
+- **What it adds:** alternative firearms for soldiers.
+
+Point Blank is an alternative to TaCZ. When present, soldiers use Point Blank guns
+with the same soldier combat pipeline. The integration supports:
+
+- Gun detection and initialization
+- Firing, aiming, and ADS
+- Projectile creation and hitscan targeting
+- Ammunition handling and reloading
+- Fire mode and accuracy handling
+- Server-side per-entity gun state
+
+If both TaCZ and Point Blank are present, gun calls are routed based on the held item.
 
 ## Valkyrien Skies 2
 
@@ -39,19 +50,17 @@ TaCZ is optional.
   teleport away if they become entangled.
 - **Auto-transport:** when you board a ship, nearby **FOLLOW**-mode soldiers
   automatically board and **sit in Create seats** on the ship.
-  - Limited to `VS2_MAX_TRANSPORTED_SOLDIERS` (default **32**).
+  - Limited to `valkyrienskies.maxTransportedSoldiers` (default **32**).
   - Transported soldiers don't navigate, seek cover, or fight while on the ship.
   - Config: `valkyrienskies.enabled` (default true), `valkyrienskies.autoTransport`
     (default true), `valkyrienskies.maxTransportedSoldiers` (default 32).
 - **Command-driven transport:** the `/stevesarmy transport` command can seat/release
-  individual soldiers (see `12-commands.md`).
+  individual soldiers (see [Commands](Commands)).
 
 ### Create integration
 
-- Soldiers mount **Create seats** (`com.simibubi.create...SeatBlock`/`SeatEntity`) as
-  part of VS2 transport.
-- Only explicit seat mounts are allowed (unsolicited vanilla mounts are blocked via a
-  mixin/event handler).
+- Soldiers mount **Create seats** as part of VS2 transport.
+- Only explicit seat mounts are allowed.
 - **Create Interactive** is also detected for ship-to-contraption seat lookup.
 
 ### Transport state
@@ -66,31 +75,58 @@ TaCZ is optional.
 - **What it adds:** downed-player revival by soldiers.
 
 - When a player is downed/bleeding, **friendly soldiers within 3 blocks** add revive
-  progress every 5 ticks (each soldier adds one player's worth of progress).
-- See `09-respawn-and-revival.md` for details and the interplay with respawn-as-squadmate.
+  progress every 5 ticks.
+- See [Respawn and Revival](Respawn-and-Revival) for details and the interplay with
+  respawn-as-squadmate.
 
 ## Create
 
 - Not a hard dependency, but **used for seats** in VS2 transport.
-- `Create` seat blocks are required for soldiers to sit on ships.
+- Create seat blocks are required for soldiers to sit on ships.
+- Create is also declared as its own optional dependency.
+
+## Yes Steve Model (YSM)
+
+- **Version range:** 2.6.5+
+- **What it adds:** custom soldier models and textures.
+
+YSM lets players customize the visual appearance of their soldiers with custom models
+and textures. Features:
+
+- **Model picker screen:** open via the **Surgical Knife** item
+  (`steves_army:surgical_knife`). Right-click a soldier to pick a model; shift-click to
+  disable the custom model.
+- **Owner editing:** the soldier's owner can restyle their own soldiers. Creative
+  players can restyle any soldier.
+- **Per-soldier customization:** each soldier stores its own YSM model ID and texture ID.
+- **Server sync:** model and texture selections are synchronized between client and
+  server.
+- **Custom rendering:** a delegate geo renderer integrates YSM models with the vanilla
+  soldier rendering pipeline, including item-in-hand layers.
+
+YSM is entirely optional and uses reflection to avoid hard dependencies.
+
+## LesRaisins Tactical Equipments
+
+- **What it adds:** soldier grenade AI.
+
+When LesRaisins Tactical Equipments (`lrtactical`) is installed and `grenades.enabled`
+is true, soldiers autonomously throw explosive grenades. Soldiers use the generic
+`lrtactical:throwable` item with an NBT `ThrowableId` of `lrtactical:m67` or
+`lrtactical:rgn`. Place grenades in a soldier's general inventory slots.
+
+Without the mod, or with `grenades.enabled` false, grenade AI is disabled.
+
+See [Combat AI](Combat-AI) and [Configuration](Configuration) for grenade details.
 
 ## Summary table
 
 | Mod | Optional | Version range | Feature |
 |-----|----------|---------------|---------|
 | TaCZ | Yes | 1.1.0+ | Firearms, gunplay, ammo |
+| Point Blank | Yes | 1.7.0+ | Alternative firearms, gunplay, ammo |
 | Valkyrien Skies 2 | Yes | 2.3.0-beta.5+ | Ship transport, avoidance |
 | PlayerRevive | Yes | 2.0+ | Soldier-assisted revival |
 | Create | Yes (used with VS2) | — | Seats for soldiers on ships |
-
-## Related files
-
-- `combat/GunIntegration.java`
-- `compat/VS2Compat.java`
-- `compat/PlayerReviveCompat.java`
-- `command/TransportCommand.java`
-
----
-
-[Home](Home) | [Previous](Respawn-and-Revival) | [Next](Configuration)
-
+| Yes Steve Model | Yes | 2.6.5+ | Custom soldier models/textures |
+| LesRaisins Tactical Equipments | Yes | — | Soldier grenade throwing |

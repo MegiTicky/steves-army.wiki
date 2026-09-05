@@ -11,22 +11,25 @@ non-colliding vegetation, but keeping fences/rails as valid targets).
 
 ## Ping types
 
-| Type | Translation | Color | What it does |
-|------|-------------|-------|--------------|
-| **Go To** | `ping.steves_army.go_to` | Green | All targeted soldiers move to the position, switch to **HOLD** mode at that spot, and clear their current cover. Movement is persistent (re-path while moving). |
-| **Attack** | `ping.steves_army.attack` | Red | All targeted soldiers attack/advance on the position: they move from cover to cover toward the objective and engage enemies on the way. Sets HOLD mode at the objective. |
-| **Threat Direction** | `ping.steves_army.threat_direction` | Orange | Marks an enemy bearing. Soldiers set their threat direction toward that position and treat it as a **forced target position** for a short time. |
-| **Suppress Area** | `ping.steves_army.suppress_area` | Red | Soldiers lay down suppressive fire into a zone around the position for a duration (see below). |
-| **Follow** | `ping.steves_army.follow` | Cyan | Squad switches to **FOLLOW** mode and all threat/cover data is cleared. |
-| **Hold** | `ping.steves_army.hold` | Orange | Squad switches to **HOLD** mode at their current position and all threat data is cleared. |
-| **Send** | `ping.steves_army.send` | Cyan | **One soldier** (the nearest available one) is sent to the position. Sets HOLD mode there and clears its cover. Used to dispatch a single soldier. |
-| **Location** | `ping.steves_army.location` | Blue | Visual only — marks a point of interest for the team. No order is given. |
+| Type | Color | What it does |
+|------|-------|--------------|
+| **Go To** | Green | All targeted soldiers move to the position, switch to **HOLD** mode at that spot, and clear their current cover. Movement is persistent (re-path while moving). |
+| **Attack** | Red | All targeted soldiers attack/advance on the position: they move from cover to cover toward the objective and engage enemies on the way. Sets HOLD mode at the objective. |
+| **Threat Direction** | Orange | Marks an enemy bearing. Soldiers set their threat direction toward that position and treat it as a **forced target position** for a short time. |
+| **Suppress Area** | Red | Soldiers lay down suppressive fire into a zone around the position for a duration (see below). |
+| **Follow** | Cyan | Squad switches to **FOLLOW** mode and all threat/cover data is cleared. |
+| **Hold** | Orange | Squad switches to **HOLD** mode at their current position and all threat data is cleared. |
+| **Send** | Cyan | **One soldier** (the nearest available one) is sent to the position. Sets HOLD mode there and clears its cover. Used to dispatch a single soldier. |
+| **Location** | Blue | Visual only — marks a point of interest for the team. No order is given. |
 
 ### How pings are routed (scope)
 
 - A ping is delivered to the **squad's soldiers** (your owned soldiers), filtered by the
   active fire-team scope. If the scope is a specific team, only soldiers in that team
   receive the ping.
+- **Garrison soldiers ignore all pings** — they hold their post regardless of orders.
+  They are never part of the Alpha/Bravo/Charlie/Delta fire teams.
+- **Team garrisons also ignore pings** — they are not part of any player's squad.
 - If you have no squad, the ping falls back to **owned soldiers within 100 blocks**.
 - **Send** picks the nearest *not-already-dispatched* soldier; if all are dispatched,
   it re-sends the nearest one.
@@ -48,26 +51,25 @@ non-colliding vegetation, but keeping fences/rails as valid targets).
 
 These matter for how orders behave over time:
 
-| Ping | Memory (from code) |
-|------|--------------------|
-| Go To / Send move target | 15 s (`PING_MOVE_MEMORY_MS`) — but Go To is *persistent* until reached |
-| Threat Direction | 20 s (`PING_THREAT_MEMORY_MS`) |
-| Forced target (from Threat Direction) | 10 s (`FORCED_TARGET_MEMORY_MS`) |
-| Suppress Area | 10 s (`PING_SUPPRESS_MEMORY_MS`) |
-| Attack | 60 s (`ATTACK_MEMORY_MS`) |
+| Ping | Memory |
+|------|--------|
+| Go To / Send move target | 15 s — but Go To is *persistent* until reached |
+| Threat Direction | 20 s |
+| Forced target (from Threat Direction) | 10 s |
+| Suppress Area | 10 s |
+| Attack | 60 s |
 
 ## Suppress Area details
 
 - Sets a suppression target position for the squad.
 - Soldiers without a target will suppress that area for a duration
-  (4–10 seconds; `PING_SUPPRESS_MIN/MAX_DURATION_TICKS` = 80/200 ticks).
-- The suppression zone radius used for aim-point spread is **15 blocks**
-  (`SUPPRESSION_ZONE_RADIUS`).
-- Soldiers fire bursts into the zone (see `08-cover-and-suppression.md`).
+  (4–10 seconds).
+- The suppression zone radius used for aim-point spread is **15 blocks**.
+- Soldiers fire bursts into the zone (see [Cover and Suppression](Cover-and-Suppression)).
 
 ## Order priority (combat goal)
 
-Targets are acquired in this priority order (from `SoldierCombatGoal`):
+Targets are acquired in this priority order:
 
 1. **Forced target** — from a **Threat Direction** ping (nearest entity within 20
    blocks with LOS).
@@ -85,17 +87,6 @@ something over there".
 - **Go To / Send:** soldiers navigate to the point, spreading out so they don't
   cluster (spacing logic assigns each soldier a lane/offset). On arrival the Go To
   order completes and the soldier holds.
-- **Attack:** soldiers advance from cover to cover (see `07-combat-ai.md`), preferring
-  cover along the objective direction, and fire at enemies they spot on the way.
-
-## Related files (for reference)
-
-- `ping/PingType.java` — the 8 enum values and colors
-- `ping/PingManager.java`, `ping/Ping.java` — client marker lifetime/scale
-- `network/PingMessage.java` — server routing, scope filtering, Send selection
-- `entity/SoldierEntity.java` → `receivePing(...)` — exact per-type behavior
-
----
-
-[Home](Home) | [Previous](Controls) | [Next](Squads-and-Fire-Teams)
-
+- **Attack:** soldiers advance from cover to cover (see [Combat AI](Combat-AI)),
+  preferring cover along the objective direction, and fire at enemies they spot on
+  the way.

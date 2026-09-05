@@ -2,19 +2,20 @@
 
 # Combat AI
 
-This file explains how soldiers see enemies, aim, choose targets, and fight.
-A companion file, `08-cover-and-suppression.md`, covers cover and suppression.
+This page explains how soldiers see enemies, aim, choose targets, and fight.
+A companion page, [Cover and Suppression](Cover-and-Suppression), covers cover and
+suppression.
 
 ## Detection (no x-ray)
 
 Soldiers only "see" what they have **line of sight** to. Detection is a point system
 per target:
 
-- **Focused arc:** within 96 blocks, within ±45° of where the soldier is looking
-  (`FOCUSED_RANGE=96.0`, `FOCUSED_ARC_DEGREES=90.0`).
+- **Focused arc:** role-based range within ±45° of where the soldier is looking.
+  Riflemen and enemy soldiers reach **72 blocks** (`basicDetectionDistance`);
+  machine gunners reach **96 blocks** (`machineGunnerDetectionDistance`).
   - Base accumulation: **12.0 points/tick**.
-- **Peripheral arc:** within 32 blocks, within ±90° (excluding focused)
-  (`PERIPHERAL_RANGE=32.0`, `PERIPHERAL_ARC_DEGREES=180.0`).
+- **Peripheral arc:** within 32 blocks, within ±90° (excluding focused).
   - Base accumulation: **3.0 points/tick**.
 - **Detection threshold:** a target is *detected* at **80 points**.
 - **Decay:** when a target is out of line of sight, points decay **3.0/tick**.
@@ -34,19 +35,18 @@ The base rate is multiplied by:
 
 ### Shared squad intel
 
-- Soldiers in a squad **share threat intel** (`SquadThreatIntel`).
+- Soldiers in a squad **share threat intel**.
 - If a squadmate recently reported a target, an observer gets a **50-point floor**
   while the target stays within 2 blocks of the reported position.
-- Threats are remembered for ~30 s (`THREAT_MEMORY_TICKS = 600`).
+- Threats are remembered for ~30 s.
 
 ### Gunshot cues
 
 Enemies detect shooters from gunfire too (TaCZ):
 
-- **Muzzle flash:** adds up to `35 * (1 - (distance/64)^2)` points for enemies within
-  the 180° peripheral arc with line of sight.
-- **Sound:** adds up to `25 * (1 - (distance/range)^2)` in all directions; solid cover
-  halves it, smoke does not affect it.
+- **Muzzle flash:** adds points for enemies within the 180° peripheral arc with line
+  of sight, falling off with distance.
+- **Sound:** adds points in all directions; solid cover halves it.
 - **Silenced** weapons reduce both cues to 25% strength and shrink the sound range
   (min 8 blocks).
 
@@ -73,7 +73,7 @@ fire when it crosses a threshold.
 
 ### ADS / aiming
 
-- Soldiers aim down sights before firing (`GunIntegration.aim`).
+- Soldiers aim down sights before firing.
 - Combat firing requires `adsProgress >= 0.8`.
 - Soldiers can fire on the move at reduced ADS threshold (`0.40`) with movement decay.
 
@@ -83,9 +83,58 @@ fire when it crosses a threshold.
   (≥16 blocks) or high-recoil guns. Prone grants an aim build multiplier and recoil
   reduction, at the cost of mobility.
 
+### Prone / crawling behavior
+
+- Soldiers use a custom low-crouch or swim pose when behind low cover.
+- They can **crawl** along protected routes between cover positions.
+- A custom movement controller slides soldiers to peek positions.
+- TaCZ crawl/prone operations are used when available; entity pose is synchronized
+  to the client.
+
+## Grenade system
+
+When **LesRaisins Tactical Equipments** is installed and `grenades.enabled` is true,
+soldiers autonomously throw explosive grenades from their general inventory slots.
+
+### Supported grenades
+
+Soldiers use the generic `lrtactical:throwable` item with an NBT `ThrowableId` of
+either `lrtactical:m67` (M67 fragmentation) or `lrtactical:rgn` (RGN offensive).
+
+### How grenades work
+
+- **Arc-based targeting:** Throws are planned using an arc search against live targets
+  and shared squad threat intel. Soldiers can lob grenades at hidden or last-known
+  enemy positions.
+- **Safety checks:** Candidates are checked so grenades land clear of friendly soldiers
+  (configurable safety margin, default 2.0 blocks).
+- **Cooldowns:**
+  - Personal cooldown: 600 ticks (30 seconds) between throws by one soldier.
+  - Squad interval: 160 ticks (8 seconds) between throws by any soldier in the squad.
+- **Range:** Min 6.0 blocks, max 32.0 blocks (configurable). Actual physical range is
+  also limited by launch speed and bounce behavior.
+- **Inaccuracy:** Configurable via `aimErrorScale` (default 1.0). Set to 0 for
+  deterministic aiming.
+- **Overthrow:** Landings are offset ~2.5 blocks beyond the target to clear near-side
+  cover.
+
+### Grenade command
+
+- `/stevesarmy grenade <soldier> <target>` — force a grenade throw and report the
+  result. Checks availability, range, safety, trajectory, and tactical eligibility.
+
+See [Configuration](Configuration) for all grenade config options.
+
+## Hole rescue
+
+Soldiers can become trapped in holes or inaccessible terrain. A rescue behavior
+detects when a soldier is stuck and attempts to pathfind it out of the situation.
+This prevents soldiers from getting permanently stuck in terrain after pathfinding
+failures.
+
 ## Target selection
 
-Priority order (see `05-ping-system.md`):
+Priority order (see [Ping System](Ping-System)):
 
 1. Forced target (Threat Direction ping)
 2. Ping threat (enemy-spotted ping)
@@ -98,11 +147,11 @@ Priority order (see `05-ping-system.md`):
 
 - Soldiers acquire a target → move to a good firing position (cover/peek) → aim → fire.
 - **Line of sight lost:** they may switch to **suppression fire** at the last known
-  position (see `08-cover-and-suppression.md`).
+  position (see [Cover and Suppression](Cover-and-Suppression)).
 - **Bullet path blocked:** if the path stays blocked too long, they switch targets.
 - **Reload:** when the magazine is empty, soldiers reload from their own inventory,
   preferring to do so behind cover.
-- **Heal:** below 50% HP they use healing items (see `03-entities-and-items.md`).
+- **Heal:** below 50% HP they use healing items (see [Entities and Items](Entities-and-Items)).
 
 ## Attack movement (Attack ping)
 
@@ -116,11 +165,11 @@ When ordered to **Attack**:
 
 ## Melee fallback (no TaCZ)
 
-Without TaCZ, `hasGun=false`, range 3.0, melee attack damage 3.0.
+Without TaCZ, soldiers have no firearms: range 3.0, melee attack damage 3.0.
 
 ## Config that affects combat
 
-See `11-configuration.md` for all options. Key ones:
+See [Configuration](Configuration) for all options. Key ones:
 
 - `targetMonsters` (default true) — soldiers engage hostile mobs.
 - `targetTargetEntities` (default true) — soldiers engage practice dummies.
@@ -129,17 +178,8 @@ See `11-configuration.md` for all options. Key ones:
 - `targeting.targetSwitchImprovement`, `targetReevaluateInterval`.
 - `spacing.spacingDistance` (default 3.0) — minimum distance soldiers keep from each
   other while moving.
-
-## Related files
-
-- `combat/DetectionSystem.java`
-- `combat/AimAccuracyManager.java`
-- `combat/ExposureCalculator.java`
-- `combat/FriendlyFireChecker.java`
-- `entity/ai/SoldierCombatGoal.java`
-- `combat/SquadThreatIntel.java`
-
----
-
-[Home](Home) | [Previous](Squads-and-Fire-Teams) | [Next](Cover-and-Suppression)
-
+- `grenades.*` — grenade behavior (see above and [Configuration](Configuration)).
+- `targeting.basicDetectionDistance` (default 72.0) — focused detection range for
+  riflemen and enemy soldiers.
+- `targeting.machineGunnerDetectionDistance` (default 96.0) — focused detection range
+  for machine gunners.

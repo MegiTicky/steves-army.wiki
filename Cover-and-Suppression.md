@@ -38,11 +38,10 @@ NO_COVER → SEEKING_COVER → IN_COVER → (SUPPRESSED_IN_COVER) → REPOSITION
 - Soldiers **seek cover** when: they are suppressed, low on health, or have an active
   threat.
 - **CQB mode** and close-range fights override cover-seeking (soldiers fight instead).
-- **One soldier per cover:** cover positions are reserved
-  (`MAX_RESERVATIONS_PER_COVER = 1`); reservations expire after 30 s.
+- **One soldier per cover:** cover positions are reserved; reservations expire after 30 s.
 - Soldiers **reposition** when:
   - They've peeked 4+ times from the same cover (quality penalty).
-  - The cover has no viable firing angle (`nonPeekable`).
+  - The cover has no viable firing angle.
   - They're being flanked or repeatedly suppressed (see suppression).
   - They take damage while hidden (the cover is compromised).
 
@@ -56,8 +55,9 @@ NO_COVER → SEEKING_COVER → IN_COVER → (SUPPRESSED_IN_COVER) → REPOSITION
 - To switch cover, a new candidate must beat the current cover by **20%** — or by
   **35%** during an Attack order when the candidate is behind the soldier relative to
   the objective — unless the current cover is degraded.
-- Failed/navigable-to cover gets **blacklisted** with a reason
-  (PATH_FAILED, STUCK_SEEKING, STUCK_REPOSITIONING) and cleared after 15 s.
+- Failed/unreachable cover gets **blacklisted** with a reason and cleared after 15 s.
+- Cover searches can optionally use **asynchronous pathfinding** via bounded worker
+  threads (configured through the `performance` options).
 
 ### Peeking
 
@@ -66,6 +66,14 @@ NO_COVER → SEEKING_COVER → IN_COVER → (SUPPRESSED_IN_COVER) → REPOSITION
 - Peeking is timed and randomized (min 2 s between peeks, etc.) so behavior looks
   natural.
 - If suppressed while peeking, they duck back and wait.
+- **Support soldiers** have peeking disabled — they never peek from cover and instead
+  maintain rear positioning.
+
+### Machine-gunner and support cover policy
+
+- Machine gunners and support soldiers use a **protected cover policy**. This causes
+  the cover system to treat them as high-priority fire-support roles when scoring and
+  reserving cover positions.
 
 ### Posture / crawling
 
@@ -84,16 +92,15 @@ Suppression comes from:
 
 - **Incoming fire** from an enemy (non-friendly).
 - **Near misses** — bullets passing within **3 blocks** of a soldier.
-- **Explosions** — within 24 blocks, strength 0–1 by distance/exposure; even soldiers
-  in full cover get at least 70% of blast suppression (`explosionShelterFloor`).
+- **Explosions** — within 24 blocks; even soldiers in full cover get at least 70% of
+  blast suppression.
 - **Suppressive fire** from other soldiers (friendly or enemy).
 
 ### Effects of suppression
 
 - Suppressed soldiers **stay pinned behind cover** and don't move out.
 - Their **combat effectiveness drops** (they hold fire while pinned).
-- Suppression **decays** over time, faster while in cover
-  (`decayMultiplier = 2.0` in cover).
+- Suppression **decays** over time, faster while in cover.
 - Heavy/continuous suppression triggers repositioning:
   - After ~3 suppression episodes at the same cover, a reposition is requested.
   - ~8 s of continuous suppression forces an immediate reposition even while pinned.
@@ -105,8 +112,8 @@ known position instead of doing nothing:
 
 - Assigned per-threat through the squad (only one soldier suppresses a given threat at
   a time).
-- Range: up to **128 blocks** (`SUPPRESSION_MAX_RANGE`); uses a 2-block LOS tolerance.
-- Duration: **5–8 s** (`SUPPRESSION_MIN/MAX_DURATION_TICKS` = 100/160).
+- Range: up to **128 blocks**.
+- Duration: **5–8 s**.
 - Fires **bursts of 3 shots** with a **0.8 s** cooldown between bursts.
 - Shots are spread randomly around the target position to "hose down" the area.
 
@@ -114,22 +121,9 @@ known position instead of doing nothing:
 
 - Suppresses a **zone** (radius 15 blocks) around the ping for 4–10 s.
 - Soldiers aim at random points in the zone (area denial).
-- See `05-ping-system.md`.
+- See [Ping System](Ping-System).
 
 ### Machine guns
 
 - Machine guns are especially effective at pinning enemies down (higher sustained
   fire → more suppression applied to targets).
-
-## Related files
-
-- `combat/cover/CoverFinder.java`, `CoverQualityEvaluator.java`, `CoverType.java`
-- `combat/cover/CoverBehaviorManager.java`, `CoverReservationManager.java`
-- `combat/cover/SuppressionTracker.java`, `IncomingFireHandler.java`
-- `entity/ai/CoverTacticalGoal.java`, `entity/ai/PeekController.java`
-- `entity/ai/CoverPositionController.java`
-
----
-
-[Home](Home) | [Previous](Combat-AI) | [Next](Respawn-and-Revival)
-

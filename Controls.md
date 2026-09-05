@@ -23,7 +23,7 @@ All keybinds are configurable under **Options → Controls → Key Binds**, cate
 
 ## Ping wheel (middle mouse)
 
-- Hold middle mouse to open a radial wheel with **8 ping types** (see `05-ping-system.md`).
+- Hold middle mouse to open a radial wheel with **8 ping types** (see [Ping System](Ping-System)).
 - Move the mouse in a direction to highlight a ping, release to confirm.
 - If you release within 150ms (a quick tap), **no ping is sent** and vanilla
   pick-block still works.
@@ -32,7 +32,7 @@ All keybinds are configurable under **Options → Controls → Key Binds**, cate
   and rails are valid targets.
 - Pings are **rate-limited** server side.
 - Each ping records the fire-team **scope** currently active, so a ping can affect only
-  one fire team (see `05-ping-system.md`).
+  one fire team (see [Ping System](Ping-System)).
 - Pings appear as world-space markers with distance and a label, shared with players
   on your scoreboard team. Markers live ~7 seconds.
 
@@ -45,7 +45,7 @@ All keybinds are configurable under **Options → Controls → Key Binds**, cate
 - A chat message confirms the change (e.g. "Squad formation set to Wedge" /
   "CQB Mode: ON").
 - Formation affects how soldiers position relative to each other and which cover they
-  prefer. See `06-squads-and-fire-teams.md`.
+  prefer. See [Squads and Fire Teams](Squads-and-Fire-Teams).
 
 ## Fire team wheel (`P` or Ctrl + middle mouse)
 
@@ -59,7 +59,7 @@ All keybinds are configurable under **Options → Controls → Key Binds**, cate
 Lists every owned soldier (even unloaded ones, shown as "unloaded"). Each row shows:
 
 - Health bar and %
-- Fire team badge (`[A] [B] [C] [D]`)
+- Fire team badge (`[A] [B] [C] [D]` or `[GAR]` for garrisons)
 - Name
 - Equipped gun name
 - Ammo count (`◆N`)
@@ -70,6 +70,10 @@ Lists every owned soldier (even unloaded ones, shown as "unloaded"). Each row sh
   - **Ender pearl** — recall the soldier (takes ~4s; only if not already recalling)
   - **Barrier** — dismiss the soldier permanently
 
+The screen has a **Garrison tab** that filters the list to show only garrison-role
+soldiers. The footer includes **To Garrison** / **To Squad** buttons that convert the
+currently selected fire-team scope's soldiers to or from the GARRISON team.
+
 Footer controls:
 
 - **Discipline buttons:** Standard / Conserve / Suppress — applied to the whole squad
@@ -77,32 +81,49 @@ Footer controls:
 - **Fire teams:** `-`/`+` to set the number of active teams (1–4), and **Rebalance**
   to redistribute soldiers across teams by weapon type and position.
 
-The screen header shows the squad callsign and the **CallSign** tab provides
-callsign-based grouping/actions. The **Resupply** tab configures support-soldier
-resupply: ammo threshold, healing threshold, resupply-to ammo, and resupply-to
-heals. Threshold values are adjusted in increments of 5.
+The screen also provides squad-level controls:
 
-The screen refreshes live (`ClientSquadData` synced from the server).
+- The header shows the squad callsign and provides callsign management controls.
+- The **CallSign** tab can be used for callsign-based squad grouping/actions.
+- The **Resupply** tab controls support-soldier resupply behavior. Configure the
+  ammo threshold, healing threshold, and whether resupply is directed to ammo or
+  healing supplies. Threshold values are adjusted in increments of 5.
+
+The screen refreshes live (squad data synced from the server).
 
 ## Soldier inventory screen
 
 Opened via shift + right-click on a soldier, or the chest button in the Squad Command
-screen. See `03-entities-and-items.md` for the layout.
+screen. See [Entities and Items](Entities-and-Items) for the layout.
+
+The top bar includes **role conversion buttons** (Rifle, MG, Support, Garrison) that
+convert the soldier to a different role while preserving inventory, owner, squad, and
+team state.
+
+## Command Stick
+
+The **Command Stick** (`steves_army:command_stick`) is a survival-mode tool for
+selecting and repositioning owned garrison soldiers:
+
+- **Right-click** (not sneaking): aims at a garrison within 64 blocks and within a
+  10-degree view cone, and toggles its selection state.
+- **Sneak + right-click**: moves all selected garrisons to the targeted block position.
+- Only targets **owned garrison soldiers**.
+- The **Creative Command Stick** provides broader debug selection for any soldier type.
 
 ## Debug HUD overlay
 
 The `H` key prints per-soldier debug info to chat (not a persistent HUD). The persistent
 **cover HUD overlay** (top-3 cover candidates per soldier) and world-space debug
 renderers (cover points, peek candidates, target lines, etc.) are enabled through the
-`/stevesarmy_debug` command, not by `H`. See `12-commands.md`.
+`/stevesarmy_debug` command, not by `H`. See [Commands](Commands).
 
 ## Rendering note
 
-- By default the full TaCZ third-person gun model is only rendered within
+- By default the full TaCZ/Point Blank third-person gun model is only rendered within
   `soldierHeldItemRenderDistance` (24 blocks) to save render cost (client config).
-- Soldiers' name tags render only for the owner and allied teams.
-
----
-
-[Home](Home) | [Previous](Entities-and-Items) | [Next](Ping-System)
-
+- Soldiers' name tags render only for the owner and allied teams, and can be disabled
+  with the client config option `showFriendlySoldierNameTags`.
+- A persistent **squad activity overlay** shows the current objective of each fire team
+  (GO_TO, ATTACK, SEND, SUPPRESS_AREA, THREAT_DIRECTION, or HOLD) as a world-space
+  marker that persists until the order completes.

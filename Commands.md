@@ -1,121 +1,90 @@
-[Home](Home) | [Previous](Configuration) | [Next](FAQ)
+[Home](Home) | [Previous](Configuration) | [Next](Garrison-and-Defense)
 
 # Commands
 
 All commands require **permission level 2** (operator). They are for administration,
-debugging, and transport management.
+debugging, and transport management. Both `/stevesarmy` and `/steves_army` are
+registered as command roots.
 
 ## `/stevesarmy`
 
-Main command with a help text and a debug shortcut.
+Main command with help text, spawning, grenades, loadouts, and a debug shortcut.
 
 | Subcommand | Description |
 |------------|-------------|
-| *(none)* | Prints command help listing `/stevesarmy debug` and `/stevesarmy_debug`. |
-| `debug` | Shortcut that enables debug mode: sets combat debug overlay to **minimal**, shows soldier cover and peek candidates, enables visualization, and enables cover debug logging. Redirects to `/stevesarmy_debug all` behavior. |
-| `spawn <type> ...` | Spawn soldiers, machine gunners, garrisons, or enemies. See [Spawn](#stevesarmy-spawn) below. |
-| `grenade <soldier> <target>` | Force a safe grenade throw from a soldier at a living target; reports the reason if blocked. See [Grenade](#stevesarmy-grenade). |
-| `loadout save <rifleman>` | Export a soldier's inventory as SNBT for use as a spawn `loadout`. See [Loadout](#stevesarmy-loadout). |
+| *(none)* | Prints command help listing all available subcommands. |
+| `debug` | Shortcut that enables debug mode: sets combat debug overlay to **minimal**, shows soldier cover and peek candidates, enables visualization, and enables cover debug logging. |
+| `grenade <soldier> <target>` | Force a grenade throw from the soldier at the target. Reports the result (success or the reason the throw was blocked). Checks soldier type, target validity, grenade availability, range, safety, trajectory, and tactical eligibility. |
+| `loadout save <soldier>` | Copy a soldier's inventory loadout as SNBT. Prints a click-to-copy chat button with the portable inventory NBT (items only). The argument accepts any soldier entity. |
+| `spawn rifleman <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned rifleman at the given coordinates. Optional squad assignment, yaw, pitch, and loadout NBT. Use `squad -` for no squad. |
+| `spawn machine_gunner <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned machine gunner. |
+| `spawn support <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned support soldier. |
+| `spawn garrison <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned garrison soldier. |
+| `spawn team_garrison <team> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn a team garrison for the given scoreboard team name. No player owner. |
+| `spawn enemy [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an enemy soldier. No owner required. |
 
-Example: `/stevesarmy debug`
-
-## `/stevesarmy spawn`
-
-Spawns Steve's Army entities. The command is also available as `/steves_army spawn`.
-
-| Subcommand | Description |
-|------------|-------------|
-| `rifleman <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a regular soldier owned by the given player. |
-| `machine_gunner <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a machine gunner owned by the given player. |
-| `garrison <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a garrison (stationary fire team) owned by the given player. |
-| `team_garrison <team> [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn a team garrison for a named scoreboard team (no player owner). |
-| `enemy [squad <callsign>] <position> [yaw] [pitch] [loadout]` | Spawn an enemy soldier (no owner). |
-
-Arguments:
-
-- `<owner>` — player selector (name or `@p`, `@a`, etc.). The soldier is assigned to this
-  player's squad and current fire team.
-- `<team>` — scoreboard team name (`StringArgumentType.word()`), used only by `team_garrison`.
-- `<position>` — `x y z` coordinates (world or relative `~ ~ ~`).
-- `[yaw]` — horizontal facing in degrees (default `0.0`).
-- `[pitch]` — vertical facing in degrees (default `0.0`).
-- `[loadout]` — optional SNBT compound tag containing an `Items` list (see
-  [Loadout](#stevesarmy-loadout) below). If omitted, the entity spawns with an empty inventory.
-- `[squad <callsign>]` — optional named squad assignment. Use `squad -` to skip
-  squad assignment.
+Positional coordinates use Minecraft command vector syntax (e.g. `100 64 100`).
+Yaw and pitch default to 0.0 if omitted. Loadout NBT is optional and validated
+before application. The optional `squad <callsign>` parameter assigns the spawned
+soldier to a named squad. Use `squad -` to skip squad assignment.
 
 Examples:
-
-```
-/stevesarmy spawn rifleman Steve 100 64 100
-/stevesarmy spawn rifleman @p ~ ~1 ~ 90 0
-/stevesarmy spawn machine_gunner @p 100 64 100 180 0
-/stevesarmy spawn enemy ~ ~ ~ 0 0 {Items:[{Slot:5,id:"tacz:ak47",Count:1b}]}
-/stevesarmy spawn team_garrison blue 100 64 100
-```
-
-A successfully spawned entity reports its UUID, owner, and loadout status in chat.
+- `/stevesarmy spawn rifleman @s ~ ~1 ~`
+- `/stevesarmy spawn rifleman @s squad alpha ~ ~1 ~`
 
 ## `/stevesarmy squad`
 
-Manage squads and issue orders by callsign. Callsigns are persistent named squad
-identifiers. They must start with a lowercase letter, may contain lowercase
-letters, digits, underscores, or hyphens, and may be at most 16 characters.
-Lookup is normalized to lowercase; the display form may preserve entered casing.
+Squad management and order commands. A **callsign** is a named squad identifier
+used by these commands.
+
+### Callsign format
+
+- First character must be a **lowercase letter** (`a-z`).
+- Remaining characters may be lowercase letters, digits, underscores, or hyphens.
+- Maximum **16 characters**.
+- Callsigns are normalized to lowercase for lookup; the original casing is preserved
+  for display.
+- Examples: `alpha`, `first-platoon`, `team_delta`, `a1`
 
 ### Squad management
 
 | Subcommand | Description |
 |------------|-------------|
-| `squad create <callsign>` | Create a squad owned by the command sender. |
+| `squad create <callsign>` | Create a new squad with the given callsign, owned by the command sender. |
 | `squad create <callsign> <owner>` | Create a squad for a specific player. |
-| `squad create <callsign> team <team>` | Create a scoreboard-team squad. |
+| `squad create <callsign> team <team>` | Create a squad associated with a scoreboard team. |
 | `squad create <callsign> enemy` | Create an enemy squad. |
-| `squad list` | List existing squads. |
-| `squad info <callsign>` | Show squad details. |
-| `squad disband <callsign>` | Disband a squad by callsign. |
+| `squad list` | List all existing squads with their callsigns, leaders, and member counts. |
+| `squad info <callsign>` | Show details of a squad: leader, members, mode, formation, callsign. |
+| `squad disband <callsign>` | Disband a squad by callsign, removing all members. |
+
+Examples:
+- `/stevesarmy squad create alpha`
+- `/stevesarmy squad info alpha`
+- `/stevesarmy squad disband alpha`
 
 ### Squad orders
 
+Issue structured orders to a named squad by callsign. These use the same order
+types as the ping wheel but target a specific callsign.
+
 | Subcommand | Description |
 |------------|-------------|
-| `squad order <callsign> goto <pos>` | Move the squad to a position and hold there. |
+| `squad order <callsign> goto <pos>` | Order the squad to move to a position and hold there. |
 | `squad order <callsign> go_to <pos>` | Alias for `goto`. |
-| `squad order <callsign> send <pos>` | Send the nearest available soldier to a position. |
-| `squad order <callsign> attack <pos>` | Attack and advance on a position. |
-| `squad order <callsign> threat <pos>` | Mark a threat direction. |
+| `squad order <callsign> send <pos>` | Send the nearest available soldier to the position. |
+| `squad order <callsign> attack <pos>` | Order the squad to attack and advance on the position. |
+| `squad order <callsign> threat <pos>` | Mark a threat direction for the squad. |
 | `squad order <callsign> suppress <pos>` | Order suppressive fire on an area. |
-| `squad order <callsign> hold [pos]` | Hold current positions or a specified position. |
-| `squad order <callsign> follow [player]` | Switch to FOLLOW, optionally targeting a player. |
+| `squad order <callsign> hold` | Order the squad to hold their current positions. |
+| `squad order <callsign> hold <pos>` | Order the squad to hold at a specific position. |
+| `squad order <callsign> follow` | Switch the squad to FOLLOW mode. |
+| `squad order <callsign> follow <player>` | Order the squad to follow a specific player. |
 
-Example: `/stevesarmy squad order alpha attack 100 64 100`
-
-## `/stevesarmy grenade`
-
-| Subcommand | Description |
-|------------|-------------|
-| `grenade <soldier> <target>` | Force the soldier to attempt a safe grenade throw at a living target. If the throw is blocked (no grenade, wrong range, no line of sight, etc.), a failure message explains why. |
-
-Example: `/stevesarmy grenade @e[type=steves_army:soldier,limit=1] @p`
-
-## `/stevesarmy loadout`
-
-| Subcommand | Description |
-|------------|-------------|
-| `loadout save <rifleman>` | Export the soldier's inventory as an SNBT compound tag and show a clickable **\[Copy loadout NBT\]** button. The exported value contains only the soldier inventory item data and is portable across worlds/saves with matching items. |
-
-The exported tag can be pasted directly into any `spawn` subcommand's `[loadout]` argument. The loadout
-format is an `Items` list of item NBT, each entry with a `Slot` int plus standard item data (`id`,
-`Count`, optional `tag`). Slots follow the soldier inventory layout:
-
-| Slots | Contents |
-|-------|----------|
-| `0`–`3` | Armor: head, chest, legs, feet |
-| `4` | Offhand — **not persisted** (moved to a general slot on load) |
-| `5` | Main hand — guns only |
-| `6`–`25` | General slots (ammo, healing items, extra gear) |
-
-Example: `/stevesarmy loadout save @e[type=steves_army:soldier,limit=1]`
+Examples:
+- `/stevesarmy squad order alpha attack 100 64 100`
+- `/stevesarmy squad order alpha hold`
+- `/stevesarmy squad order alpha follow @s`
 
 ## `/stevesarmy transport`
 
@@ -123,7 +92,7 @@ VS2/Create ship transport management.
 
 | Subcommand | Description |
 |------------|-------------|
-| `inspect <shipBlockPos>` | Inspect a ship at a block position; lists seats (block seats and SeatEntities), their world positions, and passenger counts. |
+| `inspect <shipBlockPos>` | Inspect a ship at a block position; lists seats (block seats and SeatEntities), their world positions, passenger counts, and ship ID. |
 | `seat <soldier> <seatBlockPos>` | Seat a specific soldier onto a Create seat at the given position. Dismounts the soldier first if already riding, stops AI movement, and mounts it. |
 | `status <soldier>` | Show a soldier's transport status: position, passenger state, vehicle/ship info, seat world position, bounding box. |
 | `release <soldier>` | Release a soldier from transport: dismounts it and clears its transport/ship-dragging state. |
@@ -138,8 +107,16 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 
 | Subcommand | Description |
 |------------|-------------|
-| `all` | Enable ALL debug: combat overlay (verbose), soldier cover + peek visualization, all log categories. |
+| `all` | Enable ALL debug: combat overlay (verbose), soldier cover + peek visualization, machine-gunner visualization, all log categories. |
 | `none` | Disable ALL debug. |
+| `status` | Show all current debug toggle states. |
+
+### `mg evaluate`
+
+| Subcommand | Description |
+|------------|-------------|
+| `mg evaluate` | Evaluate the machine-gunner firing-position pipeline (read-only) for the nearest machine gunner within 32 blocks. |
+| `mg evaluate <entity>` | Evaluate the pipeline for a specific machine gunner entity. Reports cover state, suppression, targets, candidates, and the selected position. |
 
 ### `metrics`
 
@@ -157,7 +134,8 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | `log coverscore [on\|off]` | Verbose per-candidate cover scoring traces. |
 | `log coverperf [on\|off]` | Compact cover search/path timing summaries. |
 | `log attack [on\|off]` | Attack phase logging. |
-| `log rotation [on\|off]` | Trace yaw writers for the nearest soldier. |
+| `log grenade [on\|off]` | Grenade decisions, target state, intel, safety, and throws. |
+| `log rotation [on\|off]` | Trace yaw writers for the nearest soldier (requires nearby soldier). |
 | `log peek [on\|off]` | Trace peek/suppression decisions for the nearest soldier. |
 | `log damage [on\|off]` | Damage + gun integration logging. |
 | `log suppression [on\|off]` | Suppression and incoming-fire logging. |
@@ -169,29 +147,31 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | Subcommand | Description |
 |------------|-------------|
 | `render soldiers` | Toggle soldier cover visualization lines/labels. |
-| `render fireteam_suppression` | Toggle per-fire-team suppression indicators. |
+| `render mg` | Toggle machine-gunner firing-position visualization. |
+| `render mgprotection` | Toggle machine-gunner protection area visualization. |
+| `render fireteam_suppression` | Toggle per-team suppression indicators. |
 | `render peekcandidates` | Toggle peek candidate boxes/LOS rays. |
 | `render rays` | Toggle cover raycast visualization. |
 | `render solid` | Toggle solid block visualization. |
 | `render coverpoints` | Toggle cover point visualization. |
-| `render mode [off\|minimal\|verbose]` | Combat detection overlay mode. |
-| `render untargeted [count]` | Show/set max untargeted targets to render (0–10). |
 | `render spacing` | Toggle formation spacing offset visualization. |
+| `render mode [off\|minimal\|verbose]` | Combat detection overlay mode. Cycles with no argument. |
+| `render untargeted [count]` | Show/set max untargeted targets to render (0–10). |
 | `render status` | Show current render settings. |
 
 ### `info` (one-time readouts)
 
 | Subcommand | Description |
 |------------|-------------|
-| `info state` | Cover state + movement for nearby soldiers. |
-| `info threats` | Threat direction analysis. |
-| `info reservations` | Cover reservations. |
-| `info suppression` | Suppression levels. |
+| `info state` | Cover state + movement for nearby soldiers within 30 blocks. |
+| `info threats` | Threat direction analysis for nearby soldiers. |
+| `info reservations` | Cover reservations (position, count, total). |
+| `info suppression` | Suppression levels for nearby soldiers. |
 | `info intel` | Squad threat intel (shared enemy positions) + suppression assignments. |
 | `info scan [radius]` | Scan for cover points around you (radius 1–20, default 10). |
 | `info target [entity]` | Scan cover with a threat entity (auto-targets nearest TargetEntity if none given). |
-| `info best [radius]` | Find best cover point (default 12). |
-| `info debug <x> <y> <z>` | Debug a specific position (needs a threat set via `info target`). |
+| `info best [radius]` | Find best cover point (default 12). Requires a threat set via `info target`. |
+| `info debug <x> <y> <z>` | Debug a specific position (requires a threat set via `info target`). |
 
 ### `control` (soldier instructions)
 
@@ -199,26 +179,14 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 |------------|-------------|
 | `control peek` | Force the nearest in-cover soldier to peek. |
 | `control reposition` | Force the nearest in-cover soldier to abandon cover. |
-| `control teleport_mode [on\|off]` | Toggle teleport-only movement mode. |
-| `control pose` / `pose status` | Show pose state. |
-| `control pose lowcrouch` / `stand` | Force pose. |
-| `control pose noai` | Toggle AI off for nearest soldier. |
-| `control pose config` / `set <param> <value>` / `reset` | Tune low-crouch config. |
+| `control teleport_mode [on\|off]` | Toggle teleport-only movement mode (soldiers teleport instead of walking). |
+| `control pose` | Show pose status. |
+| `control pose status` | Show pose, low-crouch, and NoAI state for nearby soldiers. |
+| `control pose lowcrouch` | Force low-crouch pose on the nearest soldier. |
+| `control pose stand` | Force standing pose on the nearest soldier. |
+| `control pose noai` | Toggle AI off for the nearest soldier. |
+| `control pose config` | Display the current low-crouch PoseConfig report. |
+| `control pose set <param> <value>` | Set a pose parameter (float). |
+| `control pose reset` | Reset pose configuration to defaults. |
 
-### `status`
-
-| Subcommand | Description |
-|------------|-------------|
-| `status` | Show all current debug toggle states. |
-
-## Related
-
-- `command/StevesArmyCommand.java`
-- `command/CombatDebugCommand.java`
-- `command/TransportCommand.java`
-- Also see `04-controls.md` for the `H` key (quick player debug printout).
-
----
-
-[Home](Home) | [Previous](Configuration) | [Next](FAQ)
-
+Also see [Controls](Controls) for the `H` key (quick player debug printout).

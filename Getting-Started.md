@@ -9,9 +9,10 @@
 - The mod JAR in your `mods` folder.
 
 The mod runs fine with no other mods installed. If you want soldiers to carry
-firearms, install **TaCZ** (Timeless and Classic Guns, version 1.1.0 or newer).
-Valkyrien Skies 2, Create, and PlayerRevive are all optional and light up specific
-features when present.
+firearms, install **TaCZ** (Timeless and Classic Guns, version 1.1.0 or newer) or
+**Point Blank** (Vic's Point Blank, version 1.7.0 or newer). Valkyrien Skies 2,
+Create, PlayerRevive, Yes Steve Model, and LesRaisins Tactical Equipments are all
+optional and light up specific features when present.
 
 ## Install
 
@@ -21,7 +22,7 @@ features when present.
 
 ## Getting your first soldier
 
-There are two ways to get a friendly soldier:
+There are several ways to get a friendly soldier:
 
 ### 1. Recruit Item
 
@@ -31,12 +32,28 @@ There are two ways to get a friendly soldier:
 - The item is consumed (each Recruit Item stacks to 16).
 - A chat message confirms: *"Recruited soldier (N total)"*.
 
-### 2. Soldier Spawn Egg
+### 2. Soldier Spawn Eggs
 
-- Use the **Soldier Spawn Egg** (`steves_army:soldier_spawn_egg`) by right-clicking a block.
-- The soldier is owned by the player who uses the egg.
-- The egg is consumed unless you are in Creative mode.
-- A chat message confirms the soldier was added to your squad.
+Multiple spawn eggs are available for different soldier types:
+
+| Spawn Egg | Registry name | Role produced |
+|-----------|---------------|---------------|
+| Rifleman Spawn Egg | `steves_army:soldier_spawn_egg` | Rifleman |
+| Machine Gunner Spawn Egg | `steves_army:machine_gunner_spawn_egg` | Machine Gunner |
+| Support Spawn Egg | `steves_army:support_spawn_egg` | Support |
+| Garrison Spawn Egg | `steves_army:garrison_spawn_egg` | Garrison |
+| Team Garrison Spawn Egg | `steves_army:team_garrison_spawn_egg` | Team Garrison |
+| Enemy Soldier Spawn Egg | `steves_army:enemy_soldier_spawn_egg` | Enemy Soldier |
+| Target Spawn Egg | `steves_army:target_spawn_egg` | Target Dummy |
+
+All spawn eggs are in the "Steve's Army" creative tab. Right-click a block to spawn.
+The egg is consumed unless you are in Creative mode.
+
+### 3. Role conversion
+
+You can also convert an existing soldier's role by opening its inventory screen (`K`
+→ chest icon) and clicking the **Rifle**, **MG**, **Support**, or **Garrison** button
+at the top. Conversion preserves inventory, owner, squad, mode, and team state.
 
 > Note: Recruiting through the recruit item or spawn egg automatically creates a squad
 > for you if you don't have one, and assigns the new soldier to your currently selected
@@ -45,7 +62,7 @@ There are two ways to get a friendly soldier:
 ## What happens when a soldier spawns
 
 - The soldier is assigned to a **friendly scoreboard team** named
-  `steves_army_friendly_<yourUUID>`.
+  `steves_army_friendly_<yourUUID>` (or to your real scoreboard team if you are on one).
 - The soldier receives the **Glowing** effect (infinite) so you can see it through walls.
 - The soldier gets an **auto-generated name** (rank + last name, e.g. "Sgt. Miller").
   Names try to be unique per owner.
@@ -61,11 +78,22 @@ There are two ways to get a friendly soldier:
 4. **Command** them with the ping wheel (hold middle mouse) or the formation wheel (`G`).
 5. Watch them take cover, suppress, and fight.
 
-## Without TaCZ
+## Additional items
 
-If TaCZ is not installed, soldiers have no firearms. Their combat goal falls back to
-**melee** behavior: `hasGun=false`, melee range 3.0 blocks, attack damage 3.0.
-Everything else (cover, suppression, squad commands) still works.
+- **Surgical Knife** (`steves_army:surgical_knife`) — Right-click a soldier to open the
+  YSM model picker (requires Yes Steve Model). Shift + right-click to disable the
+  soldier's custom model.
+- **Command Stick** (`steves_army:command_stick`) — Select and reposition your owned
+  garrison soldiers. Right-click to select a garrison in your view; shift + right-click
+  to move selected garrisons to a pointed location. Works within 64 blocks.
+- **Creative Command Stick** (`steves_army:creative_command_stick`) — Debug command tool
+  for broader soldier selection and commands.
+
+## Without TaCZ / Point Blank
+
+If neither TaCZ nor Point Blank is installed, soldiers have no firearms. Their combat
+goal falls back to **melee** behavior: `hasGun=false`, melee range 3.0 blocks, attack
+damage 3.0. Everything else (cover, suppression, grenades, squad commands) still works.
 
 ## Multiplayer note
 
@@ -74,11 +102,6 @@ normal gameplay actions work for any player.
 
 ## Next steps
 
-- `03-entities-and-items.md` — soldier inventory layout and item details
-- `04-controls.md` — full controls
-- `05-ping-system.md` — how to command your squad
-
----
-
-[Home](Home) | [Previous](Overview) | [Next](Entities-and-Items)
-
+- [Entities and Items](Entities-and-Items) — soldier inventory layout and item details
+- [Controls](Controls) — full controls
+- [Ping System](Ping-System) — how to command your squad

@@ -1,4 +1,4 @@
-[Home](Home) | [Previous](Garrison-and-Defense)
+[Home](Home) | [Previous](Vehicles-Crew-and-Armor)
 
 # FAQ and Troubleshooting
 
@@ -13,7 +13,9 @@ Several ways:
 4. **Support Spawn Egg** (`steves_army:support_spawn_egg`)
 5. **Garrison Spawn Egg** (`steves_army:garrison_spawn_egg`)
 6. **Team Garrison Spawn Egg** (`steves_army:team_garrison_spawn_egg`)
-7. **Role conversion** — open a soldier's inventory (`K` → chest) and click the Rifle, MG, Support, or Garrison button.
+7. **Vehicle Crew Spawn Egg** (`steves_army:vehicle_crew_spawn_egg`)
+8. **Anti-Tank Spawn Egg** (`steves_army:anti_tank_spawn_egg`)
+9. **Role conversion** — open a soldier's inventory (`K` → chest) and pick a role in the top dropdown (Rifleman, MG, Support, Garrison, Crew, Anti-Tank).
 
 All create a soldier owned by you (except Team Garrison, which is team-owned) and add
 it to your squad. See [Getting Started](Getting-Started).
@@ -85,6 +87,45 @@ See [Cover and Suppression](Cover-and-Suppression).
 No, by default. `squadFriendlyFire` is true, and soldiers will not target friendlies in
 the aim cone. For scoreboard-team setups use `/team modify <team> friendlyfire false`.
 See [Squads and Fire Teams](Squads-and-Fire-Teams).
+
+### How do I make an Anti-Tank soldier?
+
+Give a soldier the **Anti-Tank** role (spawn egg or role dropdown) and put an AT gun
+in its inventory — any TaCZ gun whose id contains `rpg`, `rocket`, or `launcher`
+(e.g. `tacz:rpg7`). Only an Anti-Tank-role soldier carrying such a gun becomes the
+squad's **armor hunter**: it stows the launcher, fights with its normal gun, and
+raises the launcher only against enemy-crewed vehicles or on a heavy-fire suppress
+ping. It never fires the launcher at infantry. See
+[Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor).
+
+### What are vehicle crew?
+
+Vehicle Crew soldiers board your ships (VS2 + Create seats) and man **Tallyho hull
+MGs and periscopes** near their seat, firing with realistic turret traverse and
+sustained-fire bloom. Unseated, they behave like normal infantry. Seat them with the
+Crew Assign Stick, the vehicle wheel **MOUNT_CREW** order, or let them self-seat.
+See [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor).
+
+### How do I customize soldier skins?
+
+Put PNG skins (vanilla player-skin format, 64x64) in `<game dir>/stevesarmy/skins/`
+on the server, then right-click a soldier with the **Skin Knife** to open the skin
+picker (shift-click cycles). The server auto-syncs skins to clients.
+`skins.randomizeOnSpawn` gives new soldiers random folder skins. This is independent
+of Yes Steve Model (which replaces the whole model). See
+[Entities and Items](Entities-and-Items).
+
+### Why did my soldier pull out a second gun?
+
+That's the **sidearm**: a gun in the soldier's sidearm slot (rendered on its back).
+When the primary runs dry while fighting in the open, the soldier draws the sidearm
+instead of reloading, and swaps back once in cover or the fight ends.
+
+### Why do soldiers avoid fire, lava, or barbed wire?
+
+Those blocks are in the `steves_army:hazard_blocks` tag: soldiers refuse to path
+through them or take cover next to them. The tag is a normal Minecraft block tag, so
+a datapack can add or remove blocks.
 
 ### How do I make soldiers owned by different players friendly to each other?
 
@@ -182,8 +223,8 @@ you or maneuvers with the squad. See [Garrison and Defense](Garrison-and-Defense
 ### Why do my garrison soldiers ignore pings?
 
 Garrisons are stationary defenders by design. They hold their post and fight
-automatically, but they never respond to pings. Convert them back with the Rifle button
-in their inventory to restore normal squad behavior.
+automatically, but they never respond to pings. Convert them back with the Rifleman
+entry in the role dropdown to restore normal squad behavior.
 
 ### What is a team garrison?
 
@@ -193,16 +234,16 @@ and is not part of any player's squad. See [Garrison and Defense](Garrison-and-D
 
 ### How do I convert a soldier to garrison?
 
-Open the soldier's inventory screen and click the **Garrison** button at the top. This
-places the soldier in HOLD mode and assigns it to the GARRISON fire team. Convert back
-with the Rifle button.
+Open the soldier's inventory screen and pick **Garrison** in the role dropdown at the
+top. This places the soldier in HOLD mode and assigns it to the GARRISON fire team.
+Convert back with the **Rifleman** entry.
 
 ## Roles
 
 ### How do I create a machine gunner or support?
 
-Use the Machine Gunner or Support Spawn Egg, the `/stevesarmy spawn` command, or the
-**MG** / **Support** button in a soldier's inventory screen. Role conversion preserves
+Use the Machine Gunner or Support Spawn Egg, the `/stevesarmy spawn` command, or pick
+the role in a soldier's inventory-screen **role dropdown**. Role conversion preserves
 inventory, owner, squad, mode, and team state.
 
 ### How do detection ranges differ by role?
@@ -225,8 +266,9 @@ normally. See [Respawn and Revival](Respawn-and-Revival).
 ### Do I need TaCZ / Point Blank / VS2 / PlayerRevive / YSM?
 
 No — all optional. Without TaCZ/Point Blank soldiers are melee-only; without VS2 no
-ship transport; without PlayerRevive no downed-revival; without YSM no custom soldier
-models. See [Integrations](Integrations).
+ship transport, vehicle crew, or armor doctrine; without PlayerRevive no
+downed-revival; without YSM no custom soldier models; without Tallyho no hull
+MG/periscope stations for crew. See [Integrations](Integrations).
 
 ### My soldiers aren't boarding my ship.
 

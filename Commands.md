@@ -23,6 +23,10 @@ Main command with help text, spawning, grenades, loadouts, and a debug shortcut.
 | `spawn team_garrison <team> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn a team garrison for the given scoreboard team name. No player owner. |
 | `spawn enemy [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an enemy soldier. No owner required. |
 
+Note: there are no `spawn anti_tank` / `spawn vehicle_crew` subcommands — create
+those roles with their spawn eggs or the inventory-screen role dropdown. Enemy
+anti-tank eggs auto-equip an RPG + sidearm when TaCZ is present.
+
 Positional coordinates use Minecraft command vector syntax (e.g. `100 64 100`).
 Yaw and pitch default to 0.0 if omitted. Loadout NBT is optional and validated
 before application. The optional `squad <callsign>` parameter assigns the spawned
@@ -110,6 +114,9 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | `all` | Enable ALL debug: combat overlay (verbose), soldier cover + peek visualization, machine-gunner visualization, all log categories. |
 | `none` | Disable ALL debug. |
 | `status` | Show all current debug toggle states. |
+| `armor off\|minimal\|verbose` | Armor-doctrine debug: armor hunters, vehicle contacts, doctrine branch (verbose adds the debug renderer). |
+| `suppressping on\|off` | Suppress-area ping reliability logging. |
+| `skins reload` | Reload soldier skins from `<game dir>/stevesarmy/skins/*.png`. |
 
 ### `mg evaluate`
 
@@ -135,6 +142,7 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | `log coverperf [on\|off]` | Compact cover search/path timing summaries. |
 | `log attack [on\|off]` | Attack phase logging. |
 | `log grenade [on\|off]` | Grenade decisions, target state, intel, safety, and throws. |
+| `log firing [on\|off]` | Dynamic firing gate: personalities, burst pacing, suppression aim, miss streaks. |
 | `log rotation [on\|off]` | Trace yaw writers for the nearest soldier (requires nearby soldier). |
 | `log peek [on\|off]` | Trace peek/suppression decisions for the nearest soldier. |
 | `log damage [on\|off]` | Damage + gun integration logging. |
@@ -147,6 +155,7 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | Subcommand | Description |
 |------------|-------------|
 | `render soldiers` | Toggle soldier cover visualization lines/labels. |
+| `render crew [off\|minimal\|verbose]` | Toggle vehicle-crew debug (seat/station selection, station gunner state). |
 | `render mg` | Toggle machine-gunner firing-position visualization. |
 | `render mgprotection` | Toggle machine-gunner protection area visualization. |
 | `render fireteam_suppression` | Toggle per-team suppression indicators. |

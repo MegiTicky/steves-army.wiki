@@ -81,6 +81,8 @@ the Alpha/Bravo/Charlie/Delta maneuver teams and ignore all pings. See
   - **Rebalance** redistributes all your loaded soldiers across the active teams by
     **weapon type** (each exact main-hand item type spread evenly) and by **position**
     (members of a team kept close together).
+  - Each soldier row has a **fire-team dropdown** (the team badge on the row) that
+    assigns that single soldier to another active team.
 - **Fire team scope** determines which soldiers receive pings:
   - Cycle with `` ` `` (grave) — ALL → A → B → C → D, and `Ctrl + `` ` `` resets to ALL.
   - Or use the fire team wheel (`P` / Ctrl + middle mouse, if enabled).
@@ -111,6 +113,26 @@ The command-line order system addresses squads by callsign and supports `goto`
 These are the same high-level activities available from the ping system, but can
 be directed at a named squad rather than the current fire-team scope. `hold` may
 take a position; `follow` may take a player target.
+
+## Fire-team suppression
+
+Beyond each soldier's individual suppression, the mod tracks a **fire-team
+suppression level** — a slow average of its members' suppression, casualties, and
+incoming fire:
+
+- The team level rises as members become suppressed or die, and falls slowly (faster
+  while the team lays down effective fire, or when the team's **smoke screen** is up).
+- Past the **suppressed threshold** (default 0.30) the team is SUPPRESSED; past the
+  **heavy threshold** (default 0.60) it is HEAVY.
+- While suppressed, pressured peeks are restricted; past the peek-block threshold
+  (0.45) HOLD soldiers stop peeking entirely.
+- A **HEAVY** team holds and stops advancing; a chat alert notifies you, and after a
+  sustained hold the team is allowed to reposition. This is also the trigger for the
+  team's autonomous **smoke deployment** (see [Combat AI](Combat-AI)).
+- Group cohesion bands keep nearby teams' behavior aligned (teams ahead of the squad
+  wait longer, trailing teams wait less).
+- Tuning lives in the `fireteam_suppression` and `tactical_coordination` config
+  sections (see [Configuration](Configuration)).
 
 ## Fire discipline
 

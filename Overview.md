@@ -38,6 +38,9 @@ grenades, and follow your orders through a tactical ping system.
 - **Machine Gunner** — area suppression specialist with longer detection range.
 - **Support** — rear-positioned resupply and revival specialist.
 - **Garrison** — stationary defender that holds a fixed position and ignores pings.
+- **Vehicle Crew** — mans Create seats and Tallyho hull MG/periscope stations on ships.
+- **Anti-Tank** — the squad's armor hunter; engages enemy-crewed vehicles with a
+  launcher (e.g. `tacz:rpg7`) and never fires it at infantry.
 
 ### Fire teams
 - Divide your squad into up to four maneuver fire teams (Alpha, Bravo, Charlie, Delta).
@@ -55,6 +58,10 @@ grenades, and follow your orders through a tactical ping system.
 - Soldiers use healing items when injured.
 - Machine guns are especially effective at pinning enemies down.
 - Soldiers can throw grenades at enemies (with LesRaisins Tactical Equipments).
+- A **dynamic firing gate** gives each soldier a per-engagement firing personality:
+  burst lengths, gaps, and aim thresholds vary; pinned soldiers react to pressure
+  (shoot back or button up, configurable); missed bursts tighten future aim.
+- Soldiers avoid fire, lava, magma, and barbed wire while pathfinding and choosing cover.
 
 ### Tactical cover system
 - Soldiers automatically seek cover when under fire.
@@ -92,6 +99,27 @@ grenades, and follow your orders through a tactical ping system.
 - With **LesRaisins Tactical Equipments** installed, soldiers autonomously throw
   explosive grenades at live or last-known enemy positions, respecting safety margins
   and cooldowns.
+- A heavily suppressed attacking fire team autonomously deploys a **smoke screen**
+  on the enemy position and may advance through it.
+
+### Sidearm and back weapon
+- A second gun placed in the soldier's **sidearm slot** is rendered slung on the
+  soldier's back (TaCZ-style).
+- Anti-Tank soldiers automatically swap between rifle and launcher; any soldier
+  whose primary runs dry mid-fight in the open emergency-draws the sidearm.
+
+### Soldier skins
+- Custom soldier textures via PNG files in `<game dir>/stevesarmy/skins/`,
+  applied per-soldier with the **Skin Knife**; dedicated servers sync skins to
+  clients automatically. Independent of Yes Steve Model.
+
+### Vehicles, crew, and armor doctrine
+- A **vehicle wheel** (ping wheel page) orders soldiers to MOUNT, DISMOUNT, or
+  MOUNT_CREW on ships, preferring VS Analog Warfare mount handles.
+- **Vehicle Crew** soldiers seat themselves and man Tallyho hull MGs / periscopes.
+- Soldiers detect enemy-crewed vehicles; the squad's **Anti-Tank hunter** engages
+  them while riflemen suppress, and a heavy-fire suppress ping orders the hunter
+  to shell the area.
 
 ### Ping wheel system
 - Eight ping types: Go To, Attack, Threat Direction, Suppress Area, Follow, Hold,
@@ -107,6 +135,10 @@ grenades, and follow your orders through a tactical ping system.
 | Garrison Soldier | `steves_army:garrison_soldier` | Stationary defensive soldier |
 | Team Garrison | `steves_army:team_garrison` | Scoreboard-team-owned garrison |
 | Enemy Soldier | `steves_army:enemy_soldier` | Hostile AI soldier that defends its spawn |
+| Vehicle Crew | `steves_army:vehicle_crew` | Friendly soldier that mans ship seats and stations |
+| Enemy Vehicle Crew | `steves_army:enemy_vehicle_crew` | Hostile crew soldier |
+| Anti-Tank | `steves_army:anti_tank` | Friendly armor hunter |
+| Enemy Anti-Tank | `steves_army:enemy_anti_tank` | Hostile armor hunter (spawns with an RPG + sidearm when TaCZ is present) |
 | Target | `steves_army:target` | Practice dummy / target entity |
 | Resupply Pouch | `steves_army:resupply_pouch` | Homing delivery entity for ammo/healing |
 
@@ -116,7 +148,9 @@ grenades, and follow your orders through a tactical ping system.
 |------|---------------|---------|
 | Recruit Item | `steves_army:recruit_item` | Right-click a block to recruit a soldier |
 | Surgical Knife | `steves_army:surgical_knife` | YSM model customization for soldiers |
+| Skin Knife | `steves_army:skin_knife` | Soldier skin picker for custom textures |
 | Command Stick | `steves_army:command_stick` | Select and reposition owned garrisons |
+| Crew Assign Stick | `steves_army:crew_assign_stick` | Select and seat vehicle crew on ships |
 | Creative Command Stick | `steves_army:creative_command_stick` | Debug command tool |
 | Resupply Pouch | `steves_army:resupply_pouch` | Ammo/healing delivery item |
 | Rifleman Spawn Egg | `steves_army:soldier_spawn_egg` | Spawns a rifleman |
@@ -124,7 +158,11 @@ grenades, and follow your orders through a tactical ping system.
 | Support Spawn Egg | `steves_army:support_spawn_egg` | Spawns a support soldier |
 | Garrison Spawn Egg | `steves_army:garrison_spawn_egg` | Spawns a garrison soldier |
 | Team Garrison Spawn Egg | `steves_army:team_garrison_spawn_egg` | Spawns a team garrison |
+| Vehicle Crew Spawn Egg | `steves_army:vehicle_crew_spawn_egg` | Spawns a vehicle crew soldier |
+| Anti-Tank Spawn Egg | `steves_army:anti_tank_spawn_egg` | Spawns an anti-tank soldier |
 | Enemy Soldier Spawn Egg | `steves_army:enemy_soldier_spawn_egg` | Spawns an enemy soldier |
+| Enemy Vehicle Crew Spawn Egg | `steves_army:enemy_vehicle_crew_spawn_egg` | Spawns an enemy crew soldier |
+| Enemy Anti-Tank Spawn Egg | `steves_army:enemy_anti_tank_spawn_egg` | Spawns an enemy armor hunter (auto-equipped with an RPG when TaCZ is present) |
 | Target Spawn Egg | `steves_army:target_spawn_egg` | Spawns a practice target dummy |
 
 All items are in the mod's creative tab ("Steve's Army").
@@ -149,3 +187,4 @@ These are configurable in the vanilla Controls options (category "Steve's Army")
 - [Controls](Controls) — all controls, wheels, and screens
 - [Ping System](Ping-System) — every ping type in detail
 - [Garrison and Defense](Garrison-and-Defense) — garrison soldiers and defensive positions
+- [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor) — vehicle wheel, vehicle crew, and armor doctrine

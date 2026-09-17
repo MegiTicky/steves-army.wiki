@@ -43,7 +43,11 @@ Multiple spawn eggs are available for different soldier types:
 | Support Spawn Egg | `steves_army:support_spawn_egg` | Support |
 | Garrison Spawn Egg | `steves_army:garrison_spawn_egg` | Garrison |
 | Team Garrison Spawn Egg | `steves_army:team_garrison_spawn_egg` | Team Garrison |
+| Vehicle Crew Spawn Egg | `steves_army:vehicle_crew_spawn_egg` | Vehicle Crew |
+| Anti-Tank Spawn Egg | `steves_army:anti_tank_spawn_egg` | Anti-Tank |
 | Enemy Soldier Spawn Egg | `steves_army:enemy_soldier_spawn_egg` | Enemy Soldier |
+| Enemy Vehicle Crew Spawn Egg | `steves_army:enemy_vehicle_crew_spawn_egg` | Enemy Vehicle Crew |
+| Enemy Anti-Tank Spawn Egg | `steves_army:enemy_anti_tank_spawn_egg` | Enemy Anti-Tank (auto-equipped with an RPG when TaCZ is present) |
 | Target Spawn Egg | `steves_army:target_spawn_egg` | Target Dummy |
 
 All spawn eggs are in the "Steve's Army" creative tab. Right-click a block to spawn.
@@ -52,8 +56,9 @@ The egg is consumed unless you are in Creative mode.
 ### 3. Role conversion
 
 You can also convert an existing soldier's role by opening its inventory screen (`K`
-→ chest icon) and clicking the **Rifle**, **MG**, **Support**, or **Garrison** button
-at the top. Conversion preserves inventory, owner, squad, mode, and team state.
+→ chest icon) and picking a role from the **role dropdown** at the top (Rifleman,
+MG, Support, Garrison, Crew, Anti-Tank). Conversion preserves inventory, owner,
+squad, mode, and team state. Crew conversion requires Valkyrien Skies.
 
 > Note: Recruiting through the recruit item or spawn egg automatically creates a squad
 > for you if you don't have one, and assigns the new soldier to your currently selected
@@ -83,9 +88,14 @@ at the top. Conversion preserves inventory, owner, squad, mode, and team state.
 - **Surgical Knife** (`steves_army:surgical_knife`) — Right-click a soldier to open the
   YSM model picker (requires Yes Steve Model). Shift + right-click to disable the
   soldier's custom model.
+- **Skin Knife** (`steves_army:skin_knife`) — Right-click a soldier to open the skin
+  picker (custom textures from `<game dir>/stevesarmy/skins/`); shift + right-click
+  to cycle skins.
 - **Command Stick** (`steves_army:command_stick`) — Select and reposition your owned
   garrison soldiers. Right-click to select a garrison in your view; shift + right-click
   to move selected garrisons to a pointed location. Works within 64 blocks.
+- **Crew Assign Stick** (`steves_army:crew_assign_stick`) — Select owned vehicle crew
+  soldiers and seat them on a ship (shift + right-click a ship block).
 - **Creative Command Stick** (`steves_army:creative_command_stick`) — Debug command tool
   for broader soldier selection and commands.
 

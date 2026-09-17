@@ -66,6 +66,10 @@ These matter for how orders behave over time:
   (4–10 seconds).
 - The suppression zone radius used for aim-point spread is **15 blocks**.
 - Soldiers fire bursts into the zone (see [Cover and Suppression](Cover-and-Suppression)).
+- **Heavy targets:** a Suppress Area ping on an enemy-crewed vehicle position orders
+  the squad's **Anti-Tank hunter** to raise its launcher and shell the cover blocks
+  around the pinged position (live vehicle contacts outrank the ping). See
+  [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor).
 
 ## Order priority (combat goal)
 

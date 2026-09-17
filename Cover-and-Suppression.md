@@ -39,6 +39,13 @@ NO_COVER → SEEKING_COVER → IN_COVER → (SUPPRESSED_IN_COVER) → REPOSITION
   threat.
 - **CQB mode** and close-range fights override cover-seeking (soldiers fight instead).
 - **One soldier per cover:** cover positions are reserved; reservations expire after 30 s.
+- **Pinned soldiers always duck:** a soldier under continuous incoming fire is
+  *pinned* and stays ducked in cover rather than peeking through it.
+- **Prone fallback:** if no standing firing lane exists from its cover, a soldier can
+  fall back to a **prone firing lane** — a low-profile, unreserved firing position
+  that keeps it in the fight while minimizing exposure.
+- **Cover watchdog:** a soldier pinned continuously at the same spot for too long is
+  forced to reposition instead of sitting there forever.
 - Soldiers **reposition** when:
   - They've peeked 4+ times from the same cover (quality penalty).
   - The cover has no viable firing angle.

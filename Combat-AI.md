@@ -125,6 +125,61 @@ either `lrtactical:m67` (M67 fragmentation) or `lrtactical:rgn` (RGN offensive).
 
 See [Configuration](Configuration) for all grenade config options.
 
+## Smoke deployment
+
+When a fire team on an **attack objective** stays HEAVILY suppressed (fire-team
+suppression past the heavy threshold) for 3 seconds, one member carrying a smoke
+grenade autonomously deploys a **smoke screen**:
+
+- Requires LesRaisins Tactical Equipments, `grenades.enabled`, and `smoke.enabled`
+  (all default true). The grenade is an `lrtactical:throwable` with
+  `ThrowableId=lrtactical:smoke_grenade` carried in general slots.
+- Up to 3 grenades per screen (`grenadesPerScreen`), thrown by different members,
+  spread perpendicular to the team-to-enemy line; the screen lands on the enemy
+  position by default (`screenFraction = 1.0`).
+- While the screen is active (15 s), the pinned team **may advance through it** and
+  the team's suppression falls 5x faster.
+- One deployment per fire team per 30 seconds.
+
+## Dynamic firing gate
+
+Firing pacing is not fixed — each engagement rolls a **firing personality**
+(aggression + steadiness) that skews burst length (0.8–1.3x), burst gap, aim
+threshold, cadence, and aim build rate. On top of that:
+
+- **Suppressed reaction** (`suppressedFireMode`): `SPRAY` (default) lowers the aim
+  gate so a pinned soldier shoots back sooner and less accurately; `HOLD` raises it
+  so the soldier buttons up instead.
+- **Miss-streak ratchet:** a burst that deals no damage raises the soldier's aim
+  gate (up to 4 steps) and doubles target re-evaluation — the soldier demands a
+  better solution instead of hammering the same shot. The streak cools off at
+  1 step per 5 seconds without firing.
+- **Fire discipline interplay:** CONSERVE raises the aim gate; SUPPRESSIVE lowers it
+  and accepts only 30% of suppression dispersion shake. Machine gunners fire 12-shot
+  suppressive bursts vs 6 for riflemen.
+- **Fire-team blend:** the effective suppression driving a soldier's gate is
+  `max(individual, 0.5 × fireteam level)`.
+- Master switch `dynamicFiringEnabled` (default true); `personalityStrength`
+  (default 0.6) scales the personality bias; off = exact legacy fixed pacing.
+
+## Sidearm and AT weapon swap
+
+- A soldier carrying a **sidearm** (gun in slot 4, rendered on the back) swaps
+  weapons automatically: if its primary runs dry while it is actively fighting in
+  the open (not in cover), it **draws the sidearm instead of reloading**, then swaps
+  back once in cover or the fight ends (30-tick minimum hold, 100-tick re-arm
+  lockout to prevent flicker).
+- **Anti-Tank soldiers** swap between their normal gun and the launcher: the
+  launcher is raised only while a vehicle contact owns the engagement or during a
+  heavy-fire suppress ping, and is never fired at infantry.
+
+## Hazard avoidance
+
+Soldiers treat **fire, soul fire, lava, magma blocks, and barbed wire** (the
+`steves_army:hazard_blocks` block tag, datapack-overridable) as impassable: the
+pathfinder blocks hazardous positions, and cover candidates adjacent to hazards are
+rejected.
+
 ## Hole rescue
 
 Soldiers can become trapped in holes or inaccessible terrain. A rescue behavior

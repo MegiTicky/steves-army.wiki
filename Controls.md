@@ -35,6 +35,12 @@ All keybinds are configurable under **Options → Controls → Key Binds**, cate
   one fire team (see [Ping System](Ping-System)).
 - Pings appear as world-space markers with distance and a label, shared with players
   on your scoreboard team. Markers live ~7 seconds.
+- **Vehicle wheel page:** while the ping wheel is open, press the **cycle button**
+  (default **right mouse**, config `vehicleWheelCycleButton`) to flip to the vehicle
+  page with three orders: **MOUNT** (board the targeted ship), **DISMOUNT** (leave
+  the ship), and **MOUNT_CREW** (seat crew soldiers). The center cancels. The page
+  can be disabled with the client config `enableVehicleWheel`. See
+  [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor).
 
 ## Formation wheel (`G`)
 
@@ -59,7 +65,8 @@ All keybinds are configurable under **Options → Controls → Key Binds**, cate
 Lists every owned soldier (even unloaded ones, shown as "unloaded"). Each row shows:
 
 - Health bar and %
-- Fire team badge (`[A] [B] [C] [D]` or `[GAR]` for garrisons)
+- Fire team badge (`[A] [B] [C] [D]` or `[GAR]` for garrisons) — click it to open a
+  **per-soldier fire-team dropdown** that assigns this one soldier to another team
 - Name
 - Equipped gun name
 - Ammo count (`◆N`)
@@ -96,9 +103,9 @@ The screen refreshes live (squad data synced from the server).
 Opened via shift + right-click on a soldier, or the chest button in the Squad Command
 screen. See [Entities and Items](Entities-and-Items) for the layout.
 
-The top bar includes **role conversion buttons** (Rifle, MG, Support, Garrison) that
-convert the soldier to a different role while preserving inventory, owner, squad, and
-team state.
+The top bar includes a **role dropdown** (Rifleman, MG, Support, Garrison, Crew,
+Anti-Tank) that converts the soldier to a different role while preserving inventory,
+owner, squad, and team state.
 
 ## Command Stick
 
@@ -122,6 +129,8 @@ renderers (cover points, peek candidates, target lines, etc.) are enabled throug
 
 - By default the full TaCZ/Point Blank third-person gun model is only rendered within
   `soldierHeldItemRenderDistance` (24 blocks) to save render cost (client config).
+- A soldier with a gun in its **sidearm slot** shows it slung across the back
+  (TaCZ-style back mount; hidden under YSM models).
 - Soldiers' name tags render only for the owner and allied teams, and can be disabled
   with the client config option `showFriendlySoldierNameTags`.
 - A persistent **squad activity overlay** shows the current objective of each fire team

@@ -7,7 +7,7 @@ and follow tactical orders through a ping-based command system.
 
 ## Covered version
 
-- **Mod version:** 0.3.2
+- **Mod version:** 0.4.0
 - **Minecraft:** 1.20.1
 - **Forge:** 47.4.0 or newer in the 47.x range
 - **License:** GPL-3.0
@@ -33,4 +33,5 @@ are optional integrations.
 | [Configuration](Configuration) | Server and client config options |
 | [Commands](Commands) | `/stevesarmy`, `/stevesarmy squad`, `/stevesarmy transport`, `/stevesarmy_debug` |
 | [Garrison and Defense](Garrison-and-Defense) | Garrison soldiers, team garrisons, command sticks |
+| [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor) | The vehicle wheel, vehicle crew, station gunners, and the armor doctrine / anti-tank role |
 | [FAQ](FAQ) | Common questions and troubleshooting |

@@ -25,6 +25,25 @@ Config files are in the standard Forge config folder:
 | `targetSwitchImprovement` | 0.2 | 0.0–1.0 | Min hit-prob improvement to justify switching targets. |
 | `targetReevaluateInterval` | 20 | 5–100 | Ticks between target re-evaluation. |
 
+### `dynamic_firing`
+
+The dynamic firing gate (see [Combat AI](Combat-AI)).
+
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `dynamicFiringEnabled` | true | Boolean | Master switch: firing personalities, variable bursts, suppression-driven aim, miss-streak ratchet. False = exact legacy fixed pacing. |
+| `personalityStrength` | 0.6 | 0.0–1.0 | How strongly a soldier's per-engagement personality skews pacing (burst 0.8–1.3x, gap 0.8–1.25x, threshold 0.9–1.1x, cadence 0.9–1.15x, build 0.85–1.2x). |
+| `suppressedFireMode` | SPRAY | SPRAY/HOLD | Reaction of a pressured soldier returning fire: SPRAY lowers the aim gate (shoot back sooner, less accurately); HOLD raises it (button up). |
+| `suppressionThresholdRelief` | 0.35 | 0.0–1.0 | SPRAY: aim-gate reduction at full suppression. |
+| `suppressionThresholdTighten` | 0.40 | 0.0–1.0 | HOLD: aim-gate increase at full suppression. |
+| `suppressionSigmaScale` | 2.0 | 0.0–5.0 | How much shot dispersion widens at full suppression. |
+| `fireteamBlend` | 0.5 | 0.0–1.0 | How much fireteam-level suppression feeds the individual's firing state (effective = max(individual, blend × team)). |
+| `dutySuppressionFactor` | 0.3 | 0.0–1.0 | Fraction of suppression shake accepted while firing under SUPPRESSIVE discipline. |
+| `missStreakStep` | 0.12 | 0.0–0.5 | Aim-gate increase per ineffective burst (target took no damage). |
+| `missStreakCap` | 4 | 0–8 | Maximum counted ineffective bursts. |
+| `missStreakRecoveryScale` | 0.5 | 0.0–2.0 | Extra burst recovery time per ineffective burst. |
+| `missStreakDecayTicks` | 100 | 20–600 | Ticks without shooting for one streak step to cool off. |
+
 ### `friendly_fire`
 
 | Option | Default | Description |
@@ -63,6 +82,53 @@ Config files are in the standard Forge config folder:
 | `explosionBurstWindowMs` | 250 | 50–2000 | Window for explosion burst damping. |
 | `explosionBurstMultiplier` | 0.35 | 0.0–1.0 | Suppression multiplier for subsequent explosions in the burst window. |
 
+### `fireteam_suppression`
+
+Fire-team-level suppression tracking (see [Squads and Fire Teams](Squads-and-Fire-Teams)).
+
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `enabled` | true | Boolean | Enable fireteam-level suppression tracking (slow EMA of member suppression). |
+| `riseRate` | 0.01 | 0.0001–1.0 | EMA rise rate per tick (~11s to 90% of target). |
+| `fallRate` | 0.002 | 0.0001–1.0 | EMA fall rate per tick (~25s half-life). |
+| `suppressionImpulse` | 0.08 | 0.0–1.0 | Instant impulse per member newly suppressed. |
+| `casualtyBump` | 0.35 | 0.0–1.0 | One-time bump when a fireteam member dies. |
+| `incomingPressureDecay` | 0.97 | 0.8–1.0 | Per-tick decay multiplier for incoming fire pressure. |
+| `superiorityDampening` | 0.7 | 0.0–1.0 | How much fire superiority dampens suppression rise. |
+| `suppressionThreshold` | 0.30 | 0.0–1.0 | Team level for the SUPPRESSED state. |
+| `heavyThreshold` | 0.60 | 0.0–1.0 | Team level for the HEAVY state. |
+| `peekBlockThreshold` | 0.45 | 0.0–1.0 | Team level at which HOLD pressured peeks are hard-blocked. |
+| `holdNotifyTicks` | 120 | 0–10000 | Ticks HEAVY must be sustained before a chat alert. |
+| `notifyCooldownTicks` | 600 | 0–100000 | Cooldown between chat alerts. |
+
+### `tactical_coordination`
+
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `recoverySafetyPeekMs` | 2000 | 0–20000 | Safety window after team suppression recovery before peeks resume. |
+| `coverSoftFactor` | 0.5 | 0.0–1.0 | How strongly team suppression softens cover-seeking. |
+| `coverWaitTimeoutTicks` | 120 | 0–1000 | Ticks a team-suppressed soldier waits before forcing action. |
+| `fireteamHeavyHoldReposition` | true | Boolean | Allow a HEAVY-held team to reposition after a sustained hold. |
+| `groupCohesionBandBlocks` | 8.0 | 1.0–64.0 | Cohesion band distance between teams. |
+| `groupAheadDwellMult` | 1.6 | 1.0–5.0 | Dwell multiplier for teams ahead of the squad. |
+| `groupBehindDwellMult` | 0.6 | 0.2–1.0 | Dwell multiplier for trailing teams. |
+
+### `smoke`
+
+Autonomous smoke-screen deployment for heavily suppressed attacking fireteams
+(requires LesRaisins Tactical Equipments and `grenades.enabled`; see [Combat AI](Combat-AI)).
+
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `enabled` | true | Boolean | Allow suppressed attacking fireteams to deploy a LesRaisins smoke screen. |
+| `triggerHoldTicks` | 60 | 0–1200 | How long a fireteam must stay heavily suppressed during an attack before smoke (3 s). |
+| `fireteamCooldownTicks` | 600 | 0–24000 | Minimum ticks between smoke deployments by one fireteam (30 s). |
+| `screenFraction` | 1.0 | 0.1–1.0 | Where the screen lands on the team→enemy line (1.0 = on the enemy). |
+| `advanceUnderSmoke` | true | Boolean | The pinned team may advance through its own smoke screen. |
+| `screenDurationTicks` | 300 | 40–1200 | How long the screen keeps enabling the advance (15 s). |
+| `grenadesPerScreen` | 3 | 1–6 | Smoke grenades per deployment, from different members. |
+| `fallRateMultiplier` | 5.0 | 1.0–20.0 | Multiplier on the team suppression fall rate while the screen is up. |
+
 ### `grenades`
 
 Controls autonomous soldier grenade behavior. Requires LesRaisins Tactical Equipments.
@@ -90,11 +156,59 @@ Notes:
 
 ### `valkyrienskies`
 
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `enabled` | true | Boolean | Enable VS2 compatibility (ship avoidance, recovery). |
+| `autoTransport` | true | Boolean | Auto-mount nearby FOLLOW soldiers to Create seats when the owner boards a ship. |
+| `maxTransportedSoldiers` | 32 | 0–64 | Max soldiers auto-transported with one owner. |
+| `dismountReboardDelay` | 100 | 0–1200 | Ticks a soldier refuses auto re-boarding after a manual dismount (wheel Dismount or `transport release`). |
+
+### `vehicleCrew`
+
+The vehicle crew role (requires VS2; Tallyho adds the stations; see [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor)).
+
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `enabled` | true | Boolean | Enable the vehicle crew role. |
+| `seatSearchRadius` | 64.0 | 4.0–256.0 | How far an unseated crew soldier looks for a free Create seat (teleports to it). |
+| `stationReach` | 16.0 | 2.0–64.0 | How far a seated crew soldier may man a hull MG / periscope from its seat. |
+| `detectionDistance` | 96.0 | 16.0–512.0 | Focused detection distance for crewed optics, independent of infantry detection. |
+| `traverseSpeedDegPerTick` | 3.0 | 0.5–30.0 | Max turret/optic rotation speed (deg/tick); tracking takes time. |
+| `bloomPerShot` | 0.06 | 0.0–1.0 | Sustained-fire bloom added per shot (replaces recoil for a stabilized mount). |
+| `bloomMax` | 1.0 | 0.0–3.0 | Max bloom; final sigma is multiplied by (1 + bloom). |
+| `bloomDecayPerTick` | 0.02 | 0.0–1.0 | Bloom lost per tick while not firing. |
+| `dutyScanInterval` | 20 | 5–200 | Ticks between scans for a free station while seated. |
+| `seatScanInterval` | 40 | 5–400 | Ticks between scans for a free seat while unseated. |
+| `suppressionEnabled` | true | Boolean | Hull MG crews suppress last-known enemy positions when no target is visible. |
+| `suppressionRange` | 128.0 | 16.0–256.0 | Max distance of a last-known position a hull MG will suppress. |
+
+### `vehicleMountHandles`
+
+VS Analog Warfare mount-handle links (reflection-based; see [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor)).
+
 | Option | Default | Description |
 |--------|---------|-------------|
-| `enabled` | true | Enable VS2 compatibility (ship avoidance, recovery). |
-| `autoTransport` | true | Auto-mount nearby FOLLOW soldiers to Create seats when the owner boards a ship. |
-| `maxTransportedSoldiers` | 32 | Max soldiers auto-transported with one owner. |
+| `enabled` | true | Wheel MOUNT prefers handle-linked seats (creating them when needed); wheel DISMOUNT exits at the handle. |
+| `dismountGraceTicks` | 100 | Ticks a soldier may stand at a mount handle inside the ship after a handle dismount before ship-extraction moves it to safe ground. |
+
+### `armorDoctrine`
+
+Vehicle detection and the anti-tank role (see [Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor)).
+
+| Option | Default | Range | Description |
+|--------|---------|-------|-------------|
+| `enabled` | true | Boolean | Soldiers detect enemy-crewed vehicles as shared hard-target contacts; vehicle contacts never change infantry cover/peeking/navigation behavior. |
+| `detectionDistance` | 48.0 | 8.0–256.0 | Range at which an actively crewed enemy vehicle turret is noticed (instant inside). |
+| `engagementMaxRange` | 96.0 | 8.0–256.0 | Max range at which the designated armor hunter opens fire on a vehicle. |
+| `atGunIdPatterns` | [rpg, rocket, launcher] | string list | Gun-ID substrings that count as anti-armor weapons (e.g. `tacz:rpg7`). Only an ANTI-TANK-role soldier carrying one is the squad's hunter. |
+| `doctrineOverride` | AUTO | AUTO/NO_AT/FORCE_AT | Force the reaction branch for testing. |
+| `occupancyVehicleDetection` | true | Boolean | Detect ships as enemy vehicles when enemy CREW are aboard (vehicle-crew-role soldiers or seat riders). Infantry standing on a hull never triggers a contact. Works without Tallyho. |
+
+### `skins`
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `randomizeOnSpawn` | false | Give newly spawned soldiers a random skin from `<game dir>/stevesarmy/skins/*.png` (vanilla player-skin format). |
 
 ### `performance`
 
@@ -131,6 +245,8 @@ Notes:
 | Option | Default | Description |
 |--------|---------|-------------|
 | `enableFireTeamWheel` | false | Enable the fire-team selector wheel (`P` / Ctrl + middle mouse). When disabled, use the cycle key (`` ` ``) instead. |
+| `enableVehicleWheel` | true | Enable the vehicle wheel page (MOUNT / DISMOUNT / MOUNT_CREW) reachable from the ping wheel. |
+| `vehicleWheelCycleButton` | RIGHT | Mouse button that switches wheel pages while a wheel is open. |
 
 ## Notes
 

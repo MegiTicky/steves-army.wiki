@@ -85,6 +85,27 @@ If both TaCZ and Point Blank are present, gun calls are routed based on the held
 - Create seat blocks are required for soldiers to sit on ships.
 - Create is also declared as its own optional dependency.
 
+## Tallyho
+
+- **What it adds:** crewed **station turrets** on ships — hull MGs and periscopes.
+
+Vehicle Crew soldiers man Tallyho hull MG / periscope stations within reach of their
+seat: the station fires with limited turret traverse and sustained-fire bloom, and
+can suppress last-known enemy positions. Crewed Tallyho turrets are also one of the
+two ways soldiers **detect enemy vehicles** (see armor doctrine,
+[Vehicles, Crew, and Armor](Vehicles-Crew-and-Armor)). Reflection-based — no hard
+dependency; without Tallyho, vehicle crew soldiers seat and stay only.
+
+## VS Analog Warfare (VAW)
+
+- **What it adds:** **vehicle mount handles** used by the vehicle wheel orders.
+
+Wheel **MOUNT** prefers the handle's linked seats (creating them when needed);
+wheel **DISMOUNT** lets soldiers exit at the handle instead of wherever they sat,
+with a short grace period before ship-extraction relocates them. Ships or seats
+without handle links fall back to the plain free-seat behavior. Reflection-based;
+no hard dependency.
+
 ## Yes Steve Model (YSM)
 
 - **Version range:** 2.6.5+
@@ -104,7 +125,10 @@ and textures. Features:
 - **Custom rendering:** a delegate geo renderer integrates YSM models with the vanilla
   soldier rendering pipeline, including item-in-hand layers.
 
-YSM is entirely optional and uses reflection to avoid hard dependencies.
+YSM is entirely optional and uses reflection to avoid hard dependencies. It is
+independent of the **soldier skins** system (custom PNG textures via the Skin Knife,
+see [Entities and Items](Entities-and-Items)) — skins texture the vanilla model, YSM
+replaces the whole model; the back-weapon render is hidden under YSM models.
 
 ## LesRaisins Tactical Equipments
 
@@ -115,9 +139,11 @@ is true, soldiers autonomously throw explosive grenades. Soldiers use the generi
 `lrtactical:throwable` item with an NBT `ThrowableId` of `lrtactical:m67` or
 `lrtactical:rgn`. Place grenades in a soldier's general inventory slots.
 
-Without the mod, or with `grenades.enabled` false, grenade AI is disabled.
+Without the mod, or with `grenades.enabled` false, grenade and smoke AI are disabled.
 
 See [Combat AI](Combat-AI) and [Configuration](Configuration) for grenade details.
+LesRaisins medical consumables (`lrtactical:consumable`, medical variants only) also
+count as soldier healing items.
 
 ## Summary table
 
@@ -125,8 +151,10 @@ See [Combat AI](Combat-AI) and [Configuration](Configuration) for grenade detail
 |-----|----------|---------------|---------|
 | TaCZ | Yes | 1.1.0+ | Firearms, gunplay, ammo |
 | Point Blank | Yes | 1.7.0+ | Alternative firearms, gunplay, ammo |
-| Valkyrien Skies 2 | Yes | 2.3.0-beta.5+ | Ship transport, avoidance |
+| Valkyrien Skies 2 | Yes | 2.3.0-beta.5+ | Ship transport, avoidance, vehicle crew seats |
+| Tallyho | Yes | — | Hull MG / periscope stations for vehicle crew; crewed-turret vehicle detection |
+| VS Analog Warfare | Yes | — | Vehicle mount handles for wheel MOUNT/DISMOUNT |
 | PlayerRevive | Yes | 2.0+ | Soldier-assisted revival |
 | Create | Yes (used with VS2) | — | Seats for soldiers on ships |
 | Yes Steve Model | Yes | 2.6.5+ | Custom soldier models/textures |
-| LesRaisins Tactical Equipments | Yes | — | Soldier grenade throwing |
+| LesRaisins Tactical Equipments | Yes | — | Soldier grenade + smoke throwing; medical consumables |

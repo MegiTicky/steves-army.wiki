@@ -20,12 +20,15 @@ Main command with help text, spawning, grenades, loadouts, and a debug shortcut.
 | `spawn machine_gunner <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned machine gunner. |
 | `spawn support <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned support soldier. |
 | `spawn garrison <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned garrison soldier. |
+| `spawn anti_tank <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned anti-tank soldier. |
+| `spawn vehicle_crew <owner> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an owned vehicle crew soldier. |
 | `spawn team_garrison <team> [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn a team garrison for the given scoreboard team name. No player owner. |
 | `spawn enemy [squad <callsign>] <position> [yaw] [pitch] [loadout_nbt]` | Spawn an enemy soldier. No owner required. |
+| `spawn enemy anti_tank <position> [yaw] [pitch] [loadout_nbt]` | Spawn an enemy anti-tank soldier. No owner required. |
+| `spawn enemy vehicle_crew <position> [yaw] [pitch] [loadout_nbt]` | Spawn an enemy vehicle crew soldier. No owner required. |
 
-Note: there are no `spawn anti_tank` / `spawn vehicle_crew` subcommands — create
-those roles with their spawn eggs or the inventory-screen role dropdown. Enemy
-anti-tank eggs auto-equip an RPG + sidearm when TaCZ is present.
+Enemy anti-tank spawn eggs auto-equip a `tacz:rpg7` launcher plus an AK47 sidearm
+when TaCZ is present.
 
 Positional coordinates use Minecraft command vector syntax (e.g. `100 64 100`).
 Yaw and pitch default to 0.0 if omitted. Loadout NBT is optional and validated
@@ -117,6 +120,7 @@ Powerful debug/analysis command. Help prints on bare execution. Permission level
 | `armor off\|minimal\|verbose` | Armor-doctrine debug: armor hunters, vehicle contacts, doctrine branch (verbose adds the debug renderer). |
 | `suppressping on\|off` | Suppress-area ping reliability logging. |
 | `skins reload` | Reload soldier skins from `<game dir>/stevesarmy/skins/*.png`. |
+| `sidearm on\|off` | Sidearm debug overlay: swap state, restore blockers for nearby soldiers. |
 
 ### `mg evaluate`
 

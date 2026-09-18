@@ -90,7 +90,8 @@ See [Squads and Fire Teams](Squads-and-Fire-Teams).
 
 ### How do I make an Anti-Tank soldier?
 
-Give a soldier the **Anti-Tank** role (spawn egg or role dropdown) and put an AT gun
+Give a soldier the **Anti-Tank** role (spawn egg, role dropdown, or
+`/stevesarmy spawn anti_tank`) and put an AT gun
 in its inventory — any TaCZ gun whose id contains `rpg`, `rocket`, or `launcher`
 (e.g. `tacz:rpg7`). Only an Anti-Tank-role soldier carrying such a gun becomes the
 squad's **armor hunter**: it stows the launcher, fights with its normal gun, and
@@ -242,8 +243,9 @@ Convert back with the **Rifleman** entry.
 
 ### How do I create a machine gunner or support?
 
-Use the Machine Gunner or Support Spawn Egg, the `/stevesarmy spawn` command, or pick
-the role in a soldier's inventory-screen **role dropdown**. Role conversion preserves
+Use the Machine Gunner or Support Spawn Egg, the `/stevesarmy spawn` command (all six
+roles have spawn branches, e.g. `/stevesarmy spawn vehicle_crew`), or pick the role
+in a soldier's inventory-screen **role dropdown**. Role conversion preserves
 inventory, owner, squad, mode, and team state.
 
 ### How do detection ranges differ by role?

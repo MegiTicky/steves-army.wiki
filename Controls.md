@@ -5,6 +5,14 @@
 All keybinds are configurable under **Options → Controls → Key Binds**, category
 **"Steve's Army"**. Defaults below.
 
+## Wheel interaction modes (0.6.0)
+
+Hold-to-open remains the default. The client configuration also offers CLICK mode for the command, vehicle, formation, and enabled fire-team wheels: press the binding to open, left-click to confirm, and Escape or the opener button to cancel. Right-click switches between command and vehicle pages in click mode. Opening a wheel closes any other active wheel. The hold/release instructions below describe the default HOLD mode.
+
+## Fireteam HUD (0.6.0)
+
+A configurable compact HUD shows squad strength, orders and suppression, with estimated travel progress and arrival times. Its details can be customized in the client configuration.
+
 ## Keybinds (defaults)
 
 | Key | Action | Notes |

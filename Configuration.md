@@ -9,6 +9,10 @@ Config files are in the standard Forge config folder:
 
 ## Server config (`steves_army-server.toml`)
 
+### Optional soldier chunk loading (0.6.0)
+
+Under `soldier_chunk_loading`, `enabled` defaults to `false`. When enabled, qualifying loaded friendly and enemy soldiers near a non-spectator player remain active beyond normal ticking distance. `distance` defaults to 256 blocks and accepts 16–1024. Tracking distance follows this setting. This does not discover soldiers in already-unloaded chunks and can increase server load.
+
 ### `aim_quality`
 
 | Option | Default | Range | Description |
@@ -70,7 +74,7 @@ The dynamic firing gate (see [Combat AI](Combat-AI)).
 
 | Option | Default | Range | Description |
 |--------|---------|-------|-------------|
-| `spacingDistance` | 3.0 | 1.0–10.0 | Minimum distance soldiers keep from each other while moving. |
+| `spacingDistance` | 3.0 | 1.0–10.0 | Separation used while moving and selecting defensive positions, including prone firing lanes. |
 
 ### `explosion_suppression`
 
@@ -228,6 +232,10 @@ Vehicle detection and the anti-tank role (see [Vehicles, Crew, and Armor](Vehicl
 | `coverSearchFailureRetryTicks` | 20 | 1–200 | Delay before retrying an unchanged failed non-emergency cover search. |
 
 ## Client config (`steves_army-client.toml`)
+
+### Wheel controls and fireteam HUD (0.6.0)
+
+Client settings provide HOLD (default) and CLICK wheel interaction modes. CLICK opens on a press, confirms with left-click, cancels with Escape or the opener button, and uses right-click to change command/vehicle pages. The optional fire-team wheel remains disabled by default. The compact fireteam HUD has configurable detail toggles for its squad/order, progress, arrival estimate and suppression information.
 
 ### `rendering`
 

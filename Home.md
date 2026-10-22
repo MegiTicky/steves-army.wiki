@@ -7,7 +7,7 @@ and follow tactical orders through a ping-based command system.
 
 ## Covered version
 
-- **Mod version:** 0.4.0
+- **Mod version:** 0.6.0
 - **Minecraft:** 1.20.1
 - **Forge:** 47.4.0 or newer in the 47.x range
 - **License:** GPL-3.0
@@ -15,6 +15,10 @@ and follow tactical orders through a ping-based command system.
 Minecraft and Forge are the only runtime requirements. TaCZ, Point Blank, Valkyrien
 Skies 2, Create, PlayerRevive, Yes Steve Model, and LesRaisins Tactical Equipments
 are optional integrations.
+
+## Version 0.6.0
+
+See [0.6.0 Release Notes](Release-Notes-0.6.0) for the full feature list, including combat and movement changes, prone spacing, soldier animations, click-mode wheels, the fireteam HUD, and optional chunk loading. Older guide sections may describe earlier behavior; the updated release notes and current controls/configuration sections take precedence.
 
 ## Guide pages
 
